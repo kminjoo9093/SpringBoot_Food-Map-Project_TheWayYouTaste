@@ -30,6 +30,12 @@ public class RestAdminController {
     public List<ReportEntity> findAllReports() {
         return reportService.findAll(); // 엔티티 그대로 반환
     }
+    
+    @PostMapping("/reports")
+    public ResponseEntity<ReportEntity> createReport(@RequestBody ReportEntity report) {
+        ReportEntity savedReport = reportService.save(report);
+        return ResponseEntity.ok(savedReport);
+    }
 }
 
 	

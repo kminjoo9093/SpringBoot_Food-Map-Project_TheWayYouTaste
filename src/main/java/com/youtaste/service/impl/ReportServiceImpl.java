@@ -20,7 +20,12 @@ public class ReportServiceImpl implements ReportService {
 	public List<ReportEntity> findAll() {
 		return reportRepository.findAll();
 	}
-	
 
+	@Override
+	public ReportEntity save(ReportEntity report) {
+		// TODO Auto-generated method stub
+		return reportRepository.save(report);
+	}
+	
 
 }

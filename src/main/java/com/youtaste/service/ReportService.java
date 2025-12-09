@@ -7,5 +7,5 @@ import com.youtaste.domain.entity.ReportEntity;
 
 public interface ReportService {
 	public List<ReportEntity> findAll(); 
-	
+	ReportEntity save(ReportEntity report);
 }
