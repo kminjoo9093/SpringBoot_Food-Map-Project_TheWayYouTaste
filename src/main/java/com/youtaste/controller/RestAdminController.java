@@ -1,0 +1,68 @@
+package com.youtaste.controller;
+
+import java.util.List;
+
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.youtaste.domain.dto.ReportDTO;
+import com.youtaste.domain.entity.ReportEntity;
+import com.youtaste.service.ReportService;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/youtaste")
+public class RestAdminController {
+
+    private final ReportService reportService;
+
+    @GetMapping("/reports")
+    public List<ReportEntity> findAllReports() {
+        return reportService.findAll(); // 엔티티 그대로 반환
+    }
+}
+
+	
+//	@PostMapping("/")
+//	public ResponseEntity< Days > saveDays (@RequestBody DaysDTO daysDto){
+//		//service
+//		Days saved = daysService.saveDay(daysDto);
+//		
+//		//response
+//		ResponseEntity<Days> entity = ResponseEntity
+//													.ok()
+//													.contentType(MediaType.APPLICATION_JSON)
+//													.body(saved);
+//		
+//		return entity;
+//	}
+//	
+//	@DeleteMapping(value = "/{id}")
+//	public ResponseEntity<Void> deleteWordById(@PathVariable("id") int id){
+//		
+//		//service
+//		daysService.removeWordById(id);
+//		
+//		//response
+//													
+//		return ResponseEntity.ok().build();
+//	}
+//	
+	
+	
+	
+	
+	
+	
+	
+

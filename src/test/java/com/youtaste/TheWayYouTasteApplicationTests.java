@@ -1,4 +1,4 @@
-package com.kdt11;
+package com.youtaste;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

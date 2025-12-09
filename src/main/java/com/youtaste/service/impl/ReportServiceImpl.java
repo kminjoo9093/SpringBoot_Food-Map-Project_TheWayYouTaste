@@ -1,0 +1,26 @@
+package com.youtaste.service.impl;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.youtaste.domain.entity.ReportEntity;
+import com.youtaste.repository.ReportRepository;
+import com.youtaste.service.ReportService;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class ReportServiceImpl implements ReportService {
+
+	private final ReportRepository reportRepository;
+
+	@Override
+	public List<ReportEntity> findAll() {
+		return reportRepository.findAll();
+	}
+	
+
+
+}
