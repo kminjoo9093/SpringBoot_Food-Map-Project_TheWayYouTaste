@@ -2,22 +2,19 @@ package com.youtaste.controller;
 
 import java.util.List;
 
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.youtaste.domain.dto.ReportDTO;
+import com.youtaste.domain.entity.NoticeEntity;
 import com.youtaste.domain.entity.ReportEntity;
+import com.youtaste.service.NoticeService;
 import com.youtaste.service.ReportService;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.log4j.Log4j2;
 
 @RestController
 @RequiredArgsConstructor
@@ -25,6 +22,7 @@ import lombok.extern.log4j.Log4j2;
 public class RestAdminController {
 
     private final ReportService reportService;
+    private final NoticeService noticeService;
 
     @GetMapping("/reports")
     public List<ReportEntity> findAllReports() {
@@ -35,6 +33,17 @@ public class RestAdminController {
     public ResponseEntity<ReportEntity> createReport(@RequestBody ReportEntity report) {
         ReportEntity savedReport = reportService.save(report);
         return ResponseEntity.ok(savedReport);
+    }
+    
+    @GetMapping("/notice")
+    public List<NoticeEntity> findAllNotices() {
+        return noticeService.findAll(); // 엔티티 그대로 반환
+    }
+    
+    @PostMapping("/notice")
+    public ResponseEntity<NoticeEntity> createNotice(@RequestBody NoticeEntity notice) {
+    	NoticeEntity savedNotice = noticeService.save(notice);
+        return ResponseEntity.ok(savedNotice);
     }
 }
 
