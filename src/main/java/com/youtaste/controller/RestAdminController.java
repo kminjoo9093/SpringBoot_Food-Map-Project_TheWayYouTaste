@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -102,6 +103,16 @@ public class RestAdminController {
         return ResponseEntity.ok(savedNotice);
     }
     
+    @DeleteMapping("/notice/{notiSn}")
+    public ResponseEntity<?> deleteNotice(@PathVariable("notiSn") Integer notiSn) {
+
+        return noticeService.findById(notiSn)
+                .map(notice -> {
+                    noticeService.delete(notiSn);
+                    return ResponseEntity.ok("삭제 완료");
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
     
    
 }

@@ -11,4 +11,5 @@ public interface NoticeService {
 	public List<NoticeEntity> findAll(); 
 	NoticeEntity save(NoticeEntity notice);
 	Optional<NoticeEntity> findById(Integer id);
+	void delete(Integer notiSn);
 }
