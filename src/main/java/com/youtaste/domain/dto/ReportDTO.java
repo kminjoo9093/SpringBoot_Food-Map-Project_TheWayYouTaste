@@ -12,12 +12,12 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class ReportDTO {
 
-    private Long id;           // 신고 일련번호
-    private Long userSn;       // 사용자 일련번호
-    private Long bplcSn;       // 사업장 일련번호
+    private int id;           // 신고 일련번호
+    private int userSn;       // 사용자 일련번호
+    private int bplcSn;       // 사업장 일련번호
     private String title;      // 신고 제목
     private String content;    // 신고 내용
-    private Integer catNo;     // 신고 카테고리 번호
+    private int catNo;     // 신고 카테고리 번호
 
     // 👇 나중에 JOIN 데이터 들어오면 채울 값
     private String userName;      // 신고자 이름

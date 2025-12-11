@@ -1,6 +1,7 @@
 package com.youtaste.service.impl;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -24,6 +25,11 @@ public class NoticeServiceImpl implements NoticeService {
 	@Override
 	public NoticeEntity save(NoticeEntity notice) {
 		return noticeRepository.save(notice);
+	}
+
+	@Override
+	public Optional<NoticeEntity> findById(Integer id) {
+		return noticeRepository.findById(id);
 	}
 
 

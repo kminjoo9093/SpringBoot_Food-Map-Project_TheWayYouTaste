@@ -1,18 +1,24 @@
 package com.youtaste.controller;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.youtaste.domain.entity.NoticeEntity;
 import com.youtaste.domain.entity.ReportEntity;
+import com.youtaste.domain.entity.MemberNoticeEntity;
 import com.youtaste.service.NoticeService;
 import com.youtaste.service.ReportService;
+import com.youtaste.service.MemberNoticeService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -23,6 +29,7 @@ public class RestAdminController {
 
     private final ReportService reportService;
     private final NoticeService noticeService;
+    private final MemberNoticeService memberNoticeService;
 
     @GetMapping("/reports")
     public List<ReportEntity> findAllReports() {
@@ -35,6 +42,55 @@ public class RestAdminController {
         return ResponseEntity.ok(savedReport);
     }
     
+    @PutMapping("/reports/{dclrSn}")
+    public ResponseEntity<?> updateReportStatus(
+            @PathVariable("dclrSn") Integer dclrSn,
+            @RequestBody NoticeEntity updateData) {
+
+        return reportService.findById(dclrSn)
+                .map(report -> {
+
+                    report.setPrcsYn(updateData.getPrcsYn()); // 신고 상태 업데이트
+                    reportService.save(report);
+
+                    if ("Y".equals(updateData.getPrcsYn())) {
+                        NoticeEntity notice = NoticeEntity.builder()
+                                .userSn(report.getUserSn())
+                                .notiTtl(updateData.getNotiTtl()) // React에서 입력한 제목
+                                .notiCn(updateData.getNotiCn())   // React에서 입력한 내용
+                                .prcsRegYmd(LocalDateTime.now())
+                                .prcsYn("Y")
+                                .dclrCatNo(report.getDclrCatNo())
+                                .build();
+                        noticeService.save(notice);
+                    }
+
+                    if ("N".equals(updateData.getPrcsYn())) {
+                        MemberNoticeEntity userNotice = MemberNoticeEntity.builder()
+                                .userSn(report.getUserSn())
+                                .prcsYn("N")
+                                .notiTtl(updateData.getNotiTtl())
+                                .notiCn(updateData.getNotiCn())
+                                .build();
+                        memberNoticeService.save(userNotice);
+                    }
+
+                    return ResponseEntity.ok(report);
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+    
+    @GetMapping("/member-notices")
+    public List<MemberNoticeEntity> findUserNotices(@RequestParam("userSn") Integer userSn) {
+        return memberNoticeService.findByUserSn(userSn);
+    }
+    
+    @PostMapping("/member-notices")
+    public ResponseEntity<MemberNoticeEntity> createUserNotice(@RequestBody MemberNoticeEntity memberNotice) {
+        MemberNoticeEntity savedNotice = memberNoticeService.save(memberNotice);
+        return ResponseEntity.ok(savedNotice);
+    }
+    
     @GetMapping("/notice")
     public List<NoticeEntity> findAllNotices() {
         return noticeService.findAll(); // 엔티티 그대로 반환
@@ -45,34 +101,11 @@ public class RestAdminController {
     	NoticeEntity savedNotice = noticeService.save(notice);
         return ResponseEntity.ok(savedNotice);
     }
+    
+   
 }
 
-	
-//	@PostMapping("/")
-//	public ResponseEntity< Days > saveDays (@RequestBody DaysDTO daysDto){
-//		//service
-//		Days saved = daysService.saveDay(daysDto);
-//		
-//		//response
-//		ResponseEntity<Days> entity = ResponseEntity
-//													.ok()
-//													.contentType(MediaType.APPLICATION_JSON)
-//													.body(saved);
-//		
-//		return entity;
-//	}
-//	
-//	@DeleteMapping(value = "/{id}")
-//	public ResponseEntity<Void> deleteWordById(@PathVariable("id") int id){
-//		
-//		//service
-//		daysService.removeWordById(id);
-//		
-//		//response
-//													
-//		return ResponseEntity.ok().build();
-//	}
-//	
+
 	
 	
 	

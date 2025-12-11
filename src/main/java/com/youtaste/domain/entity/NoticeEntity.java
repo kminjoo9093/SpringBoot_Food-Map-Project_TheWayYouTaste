@@ -32,10 +32,10 @@ public class NoticeEntity {
     private Integer userSn; // 사용자 일련번호
 
     @Column(name = "NOTI_TTL", nullable = false, length = 100)
-    private String notiTtl; // 신고 제목
+    private String notiTtl; // 공지 제목
 
     @Column(name = "NOTI_CN", nullable = false, length = 4000)
-    private String notiCn; // 신고 내용
+    private String notiCn; // 공지 내용
     
     @Column(name = "PRCS_REG_YMD", nullable = false)
     private LocalDateTime prcsRegYmd; // 처리 일자
