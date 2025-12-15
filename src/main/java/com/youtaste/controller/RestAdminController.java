@@ -16,9 +16,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.youtaste.domain.entity.NoticeEntity;
 import com.youtaste.domain.entity.ReportEntity;
+import com.youtaste.domain.entity.HistoryEntity;
 import com.youtaste.domain.entity.MemberNoticeEntity;
 import com.youtaste.service.NoticeService;
 import com.youtaste.service.ReportService;
+import com.youtaste.service.HistoryService;
 import com.youtaste.service.MemberNoticeService;
 
 import lombok.RequiredArgsConstructor;
@@ -31,6 +33,7 @@ public class RestAdminController {
     private final ReportService reportService;
     private final NoticeService noticeService;
     private final MemberNoticeService memberNoticeService;
+    private final HistoryService historyService;
 
     @GetMapping("/reports")
     public List<ReportEntity> findAllReports() {
@@ -79,6 +82,10 @@ public class RestAdminController {
                     return ResponseEntity.ok(report);
                 })
                 .orElse(ResponseEntity.notFound().build());
+    }
+    @GetMapping("/register-admin")
+    public List<HistoryEntity> findAllHistory(){
+		return historyService.findAll();	
     }
     
     @GetMapping("/member-notices")

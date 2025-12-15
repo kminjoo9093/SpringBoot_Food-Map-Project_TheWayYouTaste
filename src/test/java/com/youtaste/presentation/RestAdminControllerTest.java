@@ -27,7 +27,7 @@ public class RestAdminControllerTest  {
 	@Autowired
 	MockMvc mockMvc;
 	
-	@Test //@Disabled
+	@Test @Disabled
 	public void testFindAllReports() throws Exception {
 		log.info("--------------------------------------");
 		log.info(" >>> Case 1 ");

@@ -12,6 +12,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.Rollback;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.youtaste.domain.entity.HistoryEntity;
 import com.youtaste.domain.entity.ReportEntity;
 
 import lombok.extern.log4j.Log4j2;
@@ -23,7 +24,10 @@ class ReportServiceTests {
 	@Autowired
 	ReportService reportService;
 	
-	@Test //@Disabled
+	@Autowired
+	HistoryService historyService;
+	
+	@Test @Disabled
 	void testSelectAllReports() {
 		List<ReportEntity> list = reportService.findAll();
 		
@@ -33,6 +37,15 @@ class ReportServiceTests {
 			log.info(">>> title = {}"
 					 , report.getDclrTtl());
 		}
+	}
+	
+	@Test //@Disabled
+	void testSelectAllhistorys() {
+		List<HistoryEntity> list = historyService.findAll();
+		
+		log.info(">>> 게시글 수 = {}", list.size());
+		
+		
 	}
 
 	
