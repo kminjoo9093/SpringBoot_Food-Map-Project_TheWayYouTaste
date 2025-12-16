@@ -25,4 +25,21 @@ public class HistoryServiceImpl implements HistoryService {
 		return historyRepository.findAll();
 	}
 
+	@Override
+	public Optional<HistoryEntity> findById(int userSn) {
+		return historyRepository.findById(userSn);
+	}
+
+	@Override
+	public HistoryEntity save(HistoryEntity history) {
+		return historyRepository.save(history);
+	}
+
+	@Override
+	public void delete(int bplcSn) {
+		historyRepository.deleteById(bplcSn);
+	}
+
+	
+
 }

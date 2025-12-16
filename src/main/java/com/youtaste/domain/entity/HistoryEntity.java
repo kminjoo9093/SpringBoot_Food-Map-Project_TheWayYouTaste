@@ -25,8 +25,8 @@ public class HistoryEntity {
             strategy = GenerationType.SEQUENCE,
             generator = "history_seq_generator"
     )
-    @Column(name = "LOG_SN", nullable = false)
-    private int logSn; // 로그 일련번호
+    @Column(name = "BPLC_SN", nullable = false)
+    private int bplcSn; // 사업장 일련번호
 
     @Column(name = "USER_SN", nullable = false)
     private int userSn; // 사용자 일련번호
@@ -34,6 +34,9 @@ public class HistoryEntity {
     @Column(name = "BRNO", nullable = false, columnDefinition = "CHAR(10)")
     private String brno; // 사업자 등록번호
 
+    @Column(name = "RPRSV_NM", length = 100)
+    private String rprsvNm; // 가게 이미지 경로
+    
     @Column(name = "ROAD_NM_ADDR", nullable = false, length = 200)
     private String roadNmAddr; // 도로명 주소
 
@@ -58,6 +61,9 @@ public class HistoryEntity {
     @Column(name = "BPLC_TELNO", length = 13)
     private String bplcTelno; // 전화번호
 
+    @Column(name = "CERT_PHOTO", length = 300)
+    private String certPhoto; // 가게 이미지 경로
+    
     @Column(name = "BPLC_PHOTO", length = 150)
     private String bplcPhoto; // 가게 이미지 경로
 
@@ -69,7 +75,7 @@ public class HistoryEntity {
 
     @Column(name = "STDG_CD", nullable = false, columnDefinition = "CHAR(10)")
     private String stdgCd; // 법정동 코드
-
-    @Column(name = "PET_YN")
-    private Integer petYn; // 반려동물 가능 여부 (0/1)
+    
+    @Column(name = "STDG_CTPV_CD", nullable = false, columnDefinition = "CHAR(2)")
+    private String stdgCtpvCd; // 법정동 시코드
 }
