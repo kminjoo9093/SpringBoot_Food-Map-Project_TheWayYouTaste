@@ -31,53 +31,43 @@ public class RegionServiceImpl implements RegionService {
 
         String sidoNm = h.getCtpvNm();       // 경남
         String sggNm  = h.getSggNm();        // 창원시 마산합포구
-        String emdNm  = h.getStdgEmdCd();    // 해운동
+        String emdNm  = h.getSttyEmdCd();    // 해운동
 
         /*시 코드 생성*/
-        String cityName = sggNm.split(" ")[0]; // 창원시
-        String cityCode5  = sggCode.substring(0, 3) + "00"; // 48100
-        String cityCode10 = cityCode5 + "00000";            // 4810000000
+        String cityName = (sggNm != null && !sggNm.isEmpty()) ? sggNm.split(" ")[0] : sidoNm;
+        String cityCode5  = sggCode.substring(0, 4); // 48120
+        String cityCode10 = cityCode5 + "000000";            // 4810000000
 
-        /* 시도 */
         insertIfNotExists(
-        	    sidoCode + "00000000",
-        	    sidoNm,           // ctpvNm
-        	    sidoNm,           // sggNm ❗
-        	    sidoNm,           // stdgEmdNm ❗
-        	    "00000",
-        	    sidoCode
-        	);
+                cityCode10,
+                sidoNm,
+                cityName,
+                cityName,     // stdgEmdNm
+                cityCode5,
+                sidoCode
+            );
 
+            // 구 insert (sggNm이 없으면 건너뜀)
+            if (sggNm != null && !sggNm.isEmpty()) {
+                insertIfNotExists(
+                    sggCode + "00000",
+                    sidoNm,
+                    sggNm,
+                    sggNm,
+                    sggCode,
+                    sidoCode
+                );
+            }
 
-        /* 시 */
-        insertIfNotExists(
-        	    cityCode10,
-        	    sidoNm,
-        	    cityName,         // sggNm
-        	    cityName,         // stdgEmdNm
-        	    cityCode5,
-        	    sidoCode
-        	);
-
-        /* 시군구 */
-        insertIfNotExists(
-        	    sggCode + "00000",
-        	    sidoNm,
-        	    sggNm,
-        	    sggNm,            // ❗
-        	    sggCode,
-        	    sidoCode
-        	);
-
-        /* 법정동 */
-        insertIfNotExists(
-        	    bcode,
-        	    sidoNm,
-        	    sggNm,
-        	    emdNm,
-        	    sggCode,
-        	    sidoCode
-        	);
+            // 법정동 insert
+            insertIfNotExists(
+                bcode,
+                sidoNm,
+                (sggNm != null && !sggNm.isEmpty()) ? sggNm : cityName,
+                emdNm,
+                sggCode,
+                sidoCode
+            );
     }
 
     /* 공통 insert 메서드 */
