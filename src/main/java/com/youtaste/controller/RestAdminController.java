@@ -22,6 +22,7 @@ import com.youtaste.domain.entity.StoreEntity;
 import com.youtaste.domain.entity.HistoryEntity;
 import com.youtaste.domain.entity.MemberNoticeEntity;
 import com.youtaste.service.NoticeService;
+import com.youtaste.service.RegionService;
 import com.youtaste.service.ReportService;
 import com.youtaste.service.StoreService;
 import com.youtaste.service.HistoryService;
@@ -41,6 +42,7 @@ public class RestAdminController {
     private final MemberNoticeService memberNoticeService;
     private final HistoryService historyService;
     private final StoreService storeService;
+    private final RegionService regionService;
 
     @GetMapping("/reports")
     public List<ReportEntity> findAllReports() {
@@ -109,8 +111,10 @@ public class RestAdminController {
 
                 // ✅ 승인 처리
                 if ("Y".equals(updateData.getPrcsYn())) {
+                	
+                	regionService.processRegionFromHistory(history);
 
-                    // 1️⃣ history → store 저장
+                    //  history → store 저장
                     StoreEntity store = StoreEntity.builder()
                         .userSn(history.getUserSn())
                         .brno(history.getBrno())
@@ -119,18 +123,19 @@ public class RestAdminController {
                         .rprsvNm(history.getRprsvNm())
                         .stdgCd(history.getStdgCd())
                         .stdgCtpvCd(history.getStdgCtpvCd())
+                        .sggCd(history.getSggCd())
                         .daddr(history.getDaddr())
                         .bgngTm(history.getBgngTm())
                         .ddlnTm(history.getDdlnTm())
+                        .lat(updateData.getLat())   // 추가
+                        .lot(updateData.getLot())
                         .storeCatNo(history.getStoreCatNo())
                         .bplcPhoto(history.getBplcPhoto())
                         .build();
 
                     storeService.save(store);
 
-                    // 2️⃣ history 삭제
-
-                    // 3️⃣ 관리자 공지사항 저장 (가게 등록)
+                    //  관리자 공지사항 저장 (가게 등록)
                     NoticeEntity notice = NoticeEntity.builder()
                         .userSn(history.getUserSn())
                         .notiTtl(updateData.getNotiTtl())

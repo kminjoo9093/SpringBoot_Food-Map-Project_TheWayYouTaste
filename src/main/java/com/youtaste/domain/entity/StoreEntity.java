@@ -81,10 +81,16 @@ public class StoreEntity {
 
     @Column(name = "AVG", precision = 2, scale = 1)
     private BigDecimal avg; // 평점
-
+    
     @Column(name = "STDG_CTPV_CD", nullable = false, columnDefinition = "CHAR(2)")
     private String stdgCtpvCd; // 시도 코드
     
     @Column(name = "PRCS_YN", columnDefinition = "CHAR(1)")
     private String prcsYn; //처리 여부
+    
+    @Column(name = "AMTY_SRVC", length = 50)
+    private String amtySrvc; // 편의사항
+    
+    @Column(name = "SGG_CD", nullable = false, columnDefinition = "CHAR(5)")
+    private String sggCd; // 시군구코드
 }

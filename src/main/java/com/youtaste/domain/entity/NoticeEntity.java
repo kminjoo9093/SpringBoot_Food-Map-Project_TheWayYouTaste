@@ -1,5 +1,6 @@
 package com.youtaste.domain.entity;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
@@ -45,4 +46,10 @@ public class NoticeEntity {
 
     @Column(name = "DCLR_CAT_NO", nullable = false)
     private Integer dclrCatNo; // 신고 카테고리 번호
+    
+    @Column(name = "LAT", precision = 6, scale = 4)
+    private BigDecimal lat;
+
+    @Column(name = "LOT", precision = 7, scale = 4)
+    private BigDecimal lot;
 }

@@ -78,4 +78,19 @@ public class HistoryEntity {
     
     @Column(name = "STDG_CTPV_CD", nullable = false, columnDefinition = "CHAR(2)")
     private String stdgCtpvCd; // 법정동 시코드
+    
+    @Column(name = "STDG_EMD_CD", nullable = false, length = 40)
+    private String stdgEmdCd; // 읍면동 명
+    
+    @Column(name = "CTPV_NM", nullable = false, length = 40)
+    private String ctpvNm; // 시도 명
+    
+    @Column(name = "SGG_NM", nullable = false, length = 40)
+    private String sggNm; // 시군구 명
+    
+    @Column(name = "SGG_CD", nullable = false, columnDefinition = "CHAR(5)")
+    private String sggCd; // 시군구 코드
+    
+    @Column(name = "AMTY_SRVC", length = 50)
+    private String amtySrvc; // 편의사항
 }
