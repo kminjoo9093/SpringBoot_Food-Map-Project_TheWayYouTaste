@@ -126,6 +126,8 @@ public class RestAdminController {
                         .sggCd(history.getSggCd())
                         .daddr(history.getDaddr())
                         .bgngTm(history.getBgngTm())
+                        .userReg(history.getUserReg())
+                        .bzmnReg(history.getBzmnReg())
                         .ddlnTm(history.getDdlnTm())
                         .lat(updateData.getLat())   // 추가
                         .lot(updateData.getLot())

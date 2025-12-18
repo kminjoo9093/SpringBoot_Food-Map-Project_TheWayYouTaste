@@ -47,7 +47,8 @@ public class StoreController {
 	    	    @RequestParam("sidoCode") String sidoCode,
 	    	    @RequestParam("siGunGuCode") String siGunGuCode,
 	    	    @RequestParam("bcode") String bcode,
-
+	    	    @RequestParam("userReg") int userReg,
+	    	    @RequestParam("bzmnReg") int bzmnReg,
 	    	    @RequestParam("openTime") String openTime,
 	    	    @RequestParam("closeTime") String closeTime,
 	    	    @RequestParam("category") int category,
@@ -70,7 +71,7 @@ public class StoreController {
 	        String certImgPath = null;
 	        String certImgUrl = null;
 	        
-	     // 1️⃣ 가게 대표 이미지
+	     // 1️가게 대표 이미지
 	        if (storeImage != null && !storeImage.isEmpty()) {
 	            new File(STORE_UPLOAD_DIR).mkdirs();
 	            String fileName = System.currentTimeMillis() + "_" + storeImage.getOriginalFilename();
@@ -79,7 +80,7 @@ public class StoreController {
 	            storeImgUrl = "/uploads/store/" + fileName; // WebConfig에서 매핑 필요
 	        }
 
-	        // 2️⃣ 인증 이미지
+	        // 2️ 인증 이미지
 	        if (verifyImage != null && !verifyImage.isEmpty()) {
 	            new File(CERT_UPLOAD_DIR).mkdirs();
 	            String fileName = System.currentTimeMillis() + "_" + verifyImage.getOriginalFilename();
@@ -107,7 +108,7 @@ public class StoreController {
 	                .bgngTm(openTime.replace(":", "")) // 0900
 	                .ddlnTm(closeTime.replace(":", "")) // 2200
 	                .storeCatNo(category)
-	                .userReg(1)
+	                .userReg(userReg)
 	                .bzmnReg(owner != null ? 1 : 0)
 	                .prcsRegYmd(LocalDate.now())
 	                .stdgCd(addr.getBcode())
