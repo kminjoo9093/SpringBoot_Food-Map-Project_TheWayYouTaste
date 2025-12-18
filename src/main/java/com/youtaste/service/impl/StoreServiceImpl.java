@@ -33,4 +33,9 @@ public class StoreServiceImpl implements StoreService {
 		return storeRepository.save(store);
 	}
 
+	@Override
+	public Optional<StoreEntity> findByBrno(String brno) {
+		return storeRepository.findByBrno(brno);
+	}
+
 }

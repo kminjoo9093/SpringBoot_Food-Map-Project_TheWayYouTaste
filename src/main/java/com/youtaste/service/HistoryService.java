@@ -16,4 +16,5 @@ public interface HistoryService {
 
 	void delete(int bplcSn);
 
+
 }
