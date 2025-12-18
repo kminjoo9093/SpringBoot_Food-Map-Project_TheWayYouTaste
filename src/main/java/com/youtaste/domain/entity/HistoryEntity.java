@@ -80,7 +80,7 @@ public class HistoryEntity {
     private String stdgCtpvCd; // 법정동 시코드
     
     @Column(name = "STTY_EMD_NM", nullable = false, length = 40)
-    private String sttyEmdCd; // 읍면동 명
+    private String sttyEmdNm; // 읍면동 명
     
     @Column(name = "CTPV_NM", nullable = false, length = 40)
     private String ctpvNm; // 시도 명

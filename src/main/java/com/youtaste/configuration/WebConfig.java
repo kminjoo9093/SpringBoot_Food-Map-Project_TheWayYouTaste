@@ -2,6 +2,7 @@ package com.youtaste.configuration;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
@@ -17,4 +18,15 @@ public class WebConfig implements WebMvcConfigurer{
 					.maxAge(3600) //1시간 동안 응답한 것에 대한 캐시를 유지하라는 뜻
 					;
 	}
+	
+	@Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        // 가게 이미지
+        registry.addResourceHandler("/uploads/store/**")
+                .addResourceLocations("file:///C:/upload/store/");
+
+        // 인증 이미지
+        registry.addResourceHandler("/uploads/cert/**")
+                .addResourceLocations("file:///C:/upload/cert/");
+    }
 }

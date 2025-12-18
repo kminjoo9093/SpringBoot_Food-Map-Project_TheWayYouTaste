@@ -109,12 +109,12 @@ public class RestAdminController {
         return historyService.findById(bplcSn)
             .map(history -> {
 
-                // ✅ 승인 처리
+                // 승인 처리
                 if ("Y".equals(updateData.getPrcsYn())) {
                 	
                 	regionService.processRegionFromHistory(history);
 
-                    //  history → store 저장
+                    //  history > store 저장
                     StoreEntity store = StoreEntity.builder()
                         .userSn(history.getUserSn())
                         .brno(history.getBrno())
@@ -131,6 +131,7 @@ public class RestAdminController {
                         .lot(updateData.getLot())
                         .storeCatNo(history.getStoreCatNo())
                         .bplcPhoto(history.getBplcPhoto())
+                        .certPhoto(history.getCertPhoto())
                         .build();
 
                     storeService.save(store);
@@ -142,7 +143,7 @@ public class RestAdminController {
                         .notiCn(updateData.getNotiCn())
                         .prcsRegYmd(LocalDateTime.now())
                         .prcsYn("Y")
-                        .dclrCatNo(6) // ✅ 가게 등록
+                        .dclrCatNo(6) //  가게 등록
                         .build();
 
                     noticeService.save(notice);
@@ -151,7 +152,7 @@ public class RestAdminController {
                     return ResponseEntity.ok(Map.of("message", "승인 처리 완료"));
                 }
 
-                // ❌ 반려 처리
+                //  반려 처리
                 if ("N".equals(updateData.getPrcsYn())) {
 
                     MemberNoticeEntity userNotice = MemberNoticeEntity.builder()
@@ -186,7 +187,6 @@ public class RestAdminController {
         return historyService.findById(userSn)
                 .orElseThrow(() -> new RuntimeException("데이터 없음"));
     }
-
     
     @GetMapping("/member-notices")
     public List<MemberNoticeEntity> findUserNotices(@RequestParam("userSn") Integer userSn) {

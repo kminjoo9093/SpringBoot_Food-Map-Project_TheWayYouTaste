@@ -31,7 +31,7 @@ public class RegionServiceImpl implements RegionService {
 
         String sidoNm = h.getCtpvNm();       // 경남
         String sggNm  = h.getSggNm();        // 창원시 마산합포구
-        String emdNm  = h.getSttyEmdCd();    // 해운동
+        String emdNm  = h.getSttyEmdNm();    // 해운동
 
         /*시 코드 생성*/
         String cityName = (sggNm != null && !sggNm.isEmpty()) ? sggNm.split(" ")[0] : sidoNm;
