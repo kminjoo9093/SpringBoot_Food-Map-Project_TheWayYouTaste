@@ -51,8 +51,8 @@ public class MembershipEntity {
     @Column(name = "USER_NM", nullable = false, length = 10)
     private String userNm;
 
-    @Column(name = "USER_MBL_TELNO", nullable = false)
-    private int userMblTelno;
+    @Column(name = "USER_MBL_TELNO", nullable = false, length=11)
+    private String userMblTelno;
 
     @Column(name = "FRST_REG_DT", nullable = false, columnDefinition = "CHAR(14)")
     private String frstRegDt;

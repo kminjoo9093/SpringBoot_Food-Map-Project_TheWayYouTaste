@@ -1,5 +1,6 @@
 package com.youtaste.controller;
 
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
@@ -17,6 +18,21 @@ import lombok.RequiredArgsConstructor;
 public class MembershipController {
 
     private final MembershipService membershipService;
+    
+    @GetMapping("/check")
+    public List<MembershipEntity> findAllMembers(){
+    	return membershipService.findAll();
+    }
+    
+    @DeleteMapping("/delete/{userSn}")
+    public ResponseEntity<?> deleteMember(@PathVariable("userSn") int userSn) {
+        try {
+            membershipService.remove(userSn);
+            return ResponseEntity.ok().body("삭제 성공");
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("삭제 중 오류 발생: " + e.getMessage());
+        }
+    }
 
     // 회원가입
     @PostMapping("/register")

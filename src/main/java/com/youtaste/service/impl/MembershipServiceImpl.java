@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -66,6 +67,16 @@ public class MembershipServiceImpl implements MembershipService {
 
         return member;
     }
+
+	@Override
+	public List<MembershipEntity> findAll() {
+		return membershipRepository.findAll();
+	}
+
+	@Override
+	public void remove(int userSn) {
+		membershipRepository.deleteById(userSn);
+	}
 
 	
 

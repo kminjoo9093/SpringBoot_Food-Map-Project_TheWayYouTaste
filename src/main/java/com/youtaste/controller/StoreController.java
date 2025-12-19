@@ -162,11 +162,11 @@ public class StoreController {
                 .userReg(userReg)
                 .bzmnReg(bzmnReg)
                 .prcsRegYmd(LocalDate.now())
-                .stdgCd(addr.getBcode())
-                .stdgCtpvCd(addr.getSidoCode())
-                .sttyEmdNm(addr.getDong())
-                .ctpvNm(addr.getCity())
-                .sggCd(siGunGuCode)
+                .stdgCd(bcode)                   // 4817010900 (프론트에서 온 전체 코드)
+                .stdgCtpvCd(addr.getSidoCode())  // 48
+                .sttyEmdNm(addr.getDong())       // "대안동" 또는 "합성동"
+                .ctpvNm(addr.getCity())          // "경남" (AddressNormalizer에서 잘라준 값)
+                .sggCd(addr.getSggCd())          // 48170 (AddressNormalizer에서 만든 5자리 코드)
                 .sggNm(addr.getDistrict())
                 .amtySrvc(convenience)
                 .bplcPhoto(storeImgPath)
