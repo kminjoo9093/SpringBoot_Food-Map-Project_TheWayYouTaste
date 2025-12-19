@@ -1,9 +1,11 @@
 package com.youtaste.controller;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.youtaste.domain.dto.RegionListDTO;
@@ -34,15 +36,15 @@ public class SearchController {
         return searchService.selectSidoList(); 
     }
 	
-	//시도 리스트
+	//시군구 리스트(시도 기반)
 	@GetMapping("/search/sgg")
-	public List<RegionListDTO.SggSummary> getAllSggList() {
-        return searchService.selectSggList(); 
+	public List<RegionListDTO.SggSummary> getAllSggList(@RequestParam("sidoCd") String sidoCd) {
+        return searchService.selectSggList(sidoCd); 
     }
 	
-	//동 리스트
+	//동 리스트(시군구 기반)
 	@GetMapping("/search/dong")
-	public List<RegionListDTO.DongSummary> getAllDongList() {
-        return searchService.selectDongList(); 
+	public List<RegionListDTO.DongSummary> getAllDongList(@RequestParam("sggCd") String sggCd) {
+        return searchService.selectDongList(sggCd); 
     }
 }

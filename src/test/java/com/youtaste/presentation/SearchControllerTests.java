@@ -41,11 +41,14 @@ public class SearchControllerTests {
 		log.info("--------------------------------------");
 	}
 	
-	//시군구 리스트
+	//시군구 리스트(시도 기반)
 	@Test @Disabled
-	public void testGetAllSggList() throws Exception{
+	public void testGetSggList() throws Exception{
+		
+		String sidoCd = "48";
 		
 		MvcResult result = mockMvc.perform(get("/youtaste/search/sgg")
+											.param("sidoCd", sidoCd)
 								   )
 								  .andExpect(status().isOk())
 								  .andReturn();
@@ -59,11 +62,12 @@ public class SearchControllerTests {
 		log.info("--------------------------------------");
 	}
 	
-	//동 리스트
+	//동 리스트(시군구 기반)
 	@Test //@Disabled
-	public void testGetAllDongList() throws Exception{
-		
+	public void testGetDongList() throws Exception{
+		String sggCd = "48127";
 		MvcResult result = mockMvc.perform(get("/youtaste/search/dong")
+											.param("sggCd", sggCd)
 								   )
 								  .andExpect(status().isOk())
 								  .andReturn();

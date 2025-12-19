@@ -37,16 +37,40 @@ public class SearchRepositoryTests  {
 		log.info("시도 리스트 --> " + sidoList);
 	}
 	
-	@Test //@Disabled
-	void testSelectAllSggList() {
-		List<RegionListDTO.SggSummary> sggList = regionListRepository.selectSggList();
-		log.info("시군구 리스트 --> " + sggList);
+	@Test @Disabled
+	void testSelectSggList() {
+		
+		// 1. 테스트할 시도 코드 준비 (예: 경남 '48' 또는 서울 '11')
+	    String sidoCd = "48"; 
+
+	    // 2. 파라미터를 넣어서 호출
+	    List<RegionListDTO.SggSummary> sggList = regionListRepository.selectSggList(sidoCd);
+	    
+	    // 3. 결과 검증 및 출력
+	    if (sggList.isEmpty()) {
+	        log.info("조회된 시군구가 없습니다. (시도코드: " + sidoCd + ")");
+	    } else {
+	        log.info(sidoCd + " 지역의 시군구 리스트 개수 --> " + sggList.size());
+	        sggList.forEach(sgg -> {
+	            log.info("시군구명: " + sgg.getSggNm() + ", 시군구코드: " + sgg.getSggCd());
+	        });
+	    }
 	}
 	
 	@Test @Disabled
-	void testSelectAllDongList() {
-		List<RegionListDTO.DongSummary> dongList = regionListRepository.selectDongList();
-		log.info("동 리스트 --> " + dongList);
+	void testSelectDongList() {
+		String sggCd = "48127";
+		
+		List<RegionListDTO.DongSummary> dongList = regionListRepository.selectDongList(sggCd);
+		
+		if(dongList.isEmpty()) {
+			log.info("조회된 동이 없습니다. 시군구 코드 : " + sggCd );
+		} else {			
+			log.info("동 리스트 개수 --> " + dongList.size());
+			dongList.forEach((dong) -> {				
+				log.info(" 동 코드 : " + dong.getDgCd() + " 읍면동명 : " + dong.getDgNm());
+			});
+		}
 	}
 	
 }
