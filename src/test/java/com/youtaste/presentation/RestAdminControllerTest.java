@@ -56,44 +56,6 @@ public class RestAdminControllerTest  {
 	
 	}
 	
-//	@Test @Disabled
-//	public void testSaveDays() throws Exception {
-//		log.info("--------------------------------------");
-//		log.info(" >>> Case 1 ");
-//		ObjectMapper objectMapper = new ObjectMapper();
-//		DaysDTO daysDto = DaysDTO.builder()
-//								 .day(3)
-//								 .build()
-//								 ;
-//		
-//		mockMvc.perform(post("/days/")
-//						.contentType(MediaType.APPLICATION_JSON)
-//						.content(objectMapper.writeValueAsString(daysDto))
-//				     	.param("day", daysDto.getDay()+"")
-//				)
-//				.andExpect(status().isOk())
-//				.andDo(print());
-//				;
-//		log.info("--------------------------------------");
-//		
-//		//case2
-//		log.info(" >>> Case 2 ");
-//		daysDto.setDay(daysDto.getDay());
-//		MvcResult result = mockMvc.perform(post("/days/")
-//							     .	param("day", (daysDto.getDay()+1)+"")
-//									)
-//									.andExpect(status().isOk())
-//									.andReturn();
-//		;
-//		
-//		MockHttpServletResponse response = result.getResponse();
-//		String content = response.getContentAsString();
-//		
-//		log.info("status = {}", response.getStatus());
-//		log.info("ContentType = {}", response.getContentType());
-//		log.info("body = {}", content);
-////		log.info("--------------------------------------");
-//	
-//	}
+
 	
 }
