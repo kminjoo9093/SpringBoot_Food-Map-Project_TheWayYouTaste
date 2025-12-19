@@ -24,61 +24,48 @@ public class RegionServiceImpl implements RegionService {
     @Override
     @Transactional
     public void processRegionFromHistory(HistoryEntity h) {
-
         String sidoCode = h.getStdgCtpvCd(); // 48
-        String sggCode  = h.getSggCd();      // 48125
+        String sggCode  = h.getSggCd();      // 48125 or 48170
         String bcode    = h.getStdgCd();     // 4812515800
 
-        String sidoNm = h.getCtpvNm();       // 경남
-        String sggNm  = h.getSggNm();        // 창원시 마산합포구
-        String emdNm  = h.getSttyEmdNm();    // 해운동
+        // 시도 명칭이 "경상남도"로 들어올 경우 "경남"으로 줄임
+        String sidoNm = h.getCtpvNm();
+        if (sidoNm != null && sidoNm.length() > 2) {
+            sidoNm = sidoNm.substring(0, 2); 
+        }
 
-        /*시 코드 생성*/
-        String cityName = (sggNm != null && !sggNm.isEmpty()) ? sggNm.split(" ")[0] : sidoNm;
-        String cityCode5  = sggCode.substring(0, 4); // 48120
-        String cityCode10 = cityCode5 + "000000";            // 4810000000
+        String sggNm  = h.getSggNm();        // 창원시 마산회원구 or 진주시
+        String emdNm  = h.getSttyEmdNm();    // 합성동 or 대안동
 
-        insertIfNotExists(
-                cityCode10,
-                sidoNm,
-                cityName,
-                cityName,     // stdgEmdNm
-                cityCode5,
-                sidoCode
-            );
+        /* 1. 구가 있는 도시(창원시 등)인 경우에만 '시 전체' 데이터 생성 */
+        if (sggNm != null && sggNm.contains(" ")) {
+            String cityName = sggNm.split(" ")[0]; // "창원시"
+            String cityCode4 = sggCode.substring(0, 4); 
+            String cityCode10 = cityCode4 + "000000";
 
-            // 구 insert (sggNm이 없으면 건너뜀)
-            if (sggNm != null && !sggNm.isEmpty()) {
-                insertIfNotExists(
-                    sggCode + "00000",
-                    sidoNm,
-                    sggNm,
-                    sggNm,
-                    sggCode,
-                    sidoCode
-                );
-            }
-
-            // 법정동 insert
             insertIfNotExists(
-                bcode,
-                sidoNm,
-                (sggNm != null && !sggNm.isEmpty()) ? sggNm : cityName,
-                emdNm,
-                sggCode,
+                cityCode10,
+                sidoNm,      // "경남"
+                cityName,    // "창원시"
+                "전체",
+                cityCode4,   // 4812
                 sidoCode
             );
+        }
+
+        /* 2. 실제 동 단위 데이터 생성 (진주시 대안동, 창원시 마산회원구 합성동 등) */
+        // 진주시의 경우 여기서 바로 48170 / 대안동 형태로 저장됨
+        insertIfNotExists(
+            bcode,
+            sidoNm,      // "경남"
+            sggNm,       // "창원시 마산회원구" 또는 "진주시"
+            emdNm,       // "합성동" 또는 "대안동"
+            sggCode,     // 48125 또는 48170
+            sidoCode
+        );
     }
 
-    /* 공통 insert 메서드 */
-    private void insertIfNotExists(
-        String stdgCd,
-        String ctpvNm,
-        String sggNm,
-        String emdNm,
-        String sggCd,
-        String stdgCtpvCd
-    ) {
+    private void insertIfNotExists(String stdgCd, String ctpvNm, String sggNm, String emdNm, String sggCd, String stdgCtpvCd) {
         if (regionRepository.existsById(stdgCd)) return;
 
         regionRepository.save(
@@ -93,4 +80,3 @@ public class RegionServiceImpl implements RegionService {
         );
     }
 }
-

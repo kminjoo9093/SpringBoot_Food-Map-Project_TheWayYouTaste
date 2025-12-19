@@ -4,44 +4,33 @@ import com.youtaste.domain.dto.NormalizedAddressDTO;
 
 public class AddressNormalizer {
 
-    public static NormalizedAddressDTO normalize(
-            String sido,
-            String sigungu,
-            String bname,
-            String bcode
-    ) {
+    public static NormalizedAddressDTO normalize(String sido, String sigungu, String bname, String bcode) {
+        NormalizedAddressDTO dto = new NormalizedAddressDTO();
 
-        String city;      // 창원시 / 진주시
-        String district;  // 마산합포구 / 진주시
-
-        // 1. sigungu 기준으로 시/구 분리
-        if (sigungu.contains(" ")) {
-            String[] parts = sigungu.split(" ");
-            city = parts[0];          // 창원시
-            district = parts[1];      // 마산합포구
-        } else {
-            city = sigungu;           // 진주시
-            district = sigungu;
-        }
-
-        // 2. 법정동명 정리 (없으면 기본값)
-        String dong = (bname == null || bname.isBlank())
-                ? "기타"
-                : bname;
-
-        // 3. 시도 코드 (법정동 코드 앞 2자리)
-        String sidoCode = null;
+        // 1. 시도 명칭 (경남)
+        dto.setCity((sido != null && sido.length() > 2) ? sido.substring(0, 2) : sido);
+        
+        // 2. 시군구 명칭 (진주시)
+        dto.setDistrict(sigungu);
+        
+        // 3. 동 명칭 (대안동)
+        dto.setDong(bname);
+        
+        // 4. 시도 코드 (반드시 2자리만 추출: 48)
         if (bcode != null && bcode.length() >= 2) {
-            sidoCode = bcode.substring(0, 2);
+            dto.setSidoCode(bcode.substring(0, 2)); 
+        } else {
+            dto.setSidoCode("48");
         }
+        
+        // 5. 시군구 코드 (반드시 5자리만 추출: 48170)
+        if (bcode != null && bcode.length() >= 5) {
+            dto.setSggCd(bcode.substring(0, 5));
+        }
+        
+        // 6. 전체 코드 (10자리)
+        dto.setBcode(bcode);
 
-        return new NormalizedAddressDTO(
-                city,
-                district,
-                dong,
-                sidoCode,
-                bcode
-        );
+        return dto;
     }
 }
-

@@ -92,13 +92,6 @@ public class RestAdminController {
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
-    @PutMapping("/test/{bplcSn}")
-    public ResponseEntity<?> updateRegisterStatus2(
-    		@PathVariable("bplcSn")  Integer bplcSn, @RequestBody NoticeEntity updateData) {
-    	log.info("{}",bplcSn);
-    	log.info("{}",updateData);
-        return ResponseEntity.ok().build();
-    }
     
     @PutMapping("/register/{bplcSn}")
     @Transactional
