@@ -33,8 +33,13 @@ public class StoreController {
 	private final HistoryService historyService;
 	private final StoreService storeService;
 	
-	private final String STORE_UPLOAD_DIR = "C:/upload/store/";
-    private final String CERT_UPLOAD_DIR = "C:/upload/cert/";
+	// ★ 물리적 저장 위치를 D 드라이브로 변경
+    private final String STORE_UPLOAD_DIR = "D:/upload/store/";
+    private final String CERT_UPLOAD_DIR = "D:/upload/cert/";
+    
+    // 웹에서 접근할 URL 경로 (이건 그대로 유지하거나 필요시 수정)
+    private final String STORE_URL_PREFIX = "/uploads/store/";
+    private final String CERT_URL_PREFIX = "/uploads/cert/";
     	
     @GetMapping("/check-brno")
     public ResponseEntity<?> checkBrNo(@RequestParam("brno") String brno) {
@@ -73,7 +78,8 @@ public class StoreController {
             @RequestParam("closeTime") String closeTime,
             @RequestParam("category") int category,
             @RequestParam("convenience") String convenience,
-            @RequestParam("menuList") String menuList,
+            @RequestParam("menuNm1") String menuNm1,
+            @RequestParam("menuPrc1") String menuPrc1,
             @RequestParam("registerType") String registerType, // "USER" or "BUSINESS"
             @RequestPart(value = "storeImage", required = false) MultipartFile storeImage,
             @RequestPart(value = "VerifyImage", required = false) MultipartFile verifyImage
@@ -124,25 +130,29 @@ public class StoreController {
         }
 
         // 파일 저장
-        String storeImgPath = null;
-        String storeImgUrl = null;
-        String certImgPath = null;
-        String certImgUrl = null;
+        String storeImgDbPath = null;
+        String certImgDbPath = null;
 
+        // 1. 가게 대표 이미지 처리
         if (storeImage != null && !storeImage.isEmpty()) {
-            new File(STORE_UPLOAD_DIR).mkdirs();
+            File dir = new File(STORE_UPLOAD_DIR);
+            if (!dir.exists()) dir.mkdirs(); // D:/upload/store/ 폴더가 없으면 생성
+            
             String fileName = System.currentTimeMillis() + "_" + storeImage.getOriginalFilename();
-            storeImgPath = STORE_UPLOAD_DIR + fileName;
-            storeImage.transferTo(new File(storeImgPath));
-            storeImgUrl = "/uploads/store/" + fileName;
+            storeImage.transferTo(new File(STORE_UPLOAD_DIR + fileName));
+            
+            storeImgDbPath = STORE_URL_PREFIX + fileName; // DB에는 /uploads/store/... 로 저장
         }
 
+        // 2. 인증 이미지 처리
         if (verifyImage != null && !verifyImage.isEmpty()) {
-            new File(CERT_UPLOAD_DIR).mkdirs();
+            File dir = new File(CERT_UPLOAD_DIR);
+            if (!dir.exists()) dir.mkdirs(); // D:/upload/cert/ 폴더가 없으면 생성
+            
             String fileName = System.currentTimeMillis() + "_" + verifyImage.getOriginalFilename();
-            certImgPath = CERT_UPLOAD_DIR + fileName;
-            verifyImage.transferTo(new File(certImgPath));
-            certImgUrl = "/uploads/cert/" + fileName;
+            verifyImage.transferTo(new File(CERT_UPLOAD_DIR + fileName));
+            
+            certImgDbPath = CERT_URL_PREFIX + fileName;
         }
 
         // 주소 정규화
@@ -169,8 +179,10 @@ public class StoreController {
                 .sggCd(addr.getSggCd())          // 48170 (AddressNormalizer에서 만든 5자리 코드)
                 .sggNm(addr.getDistrict())
                 .amtySrvc(convenience)
-                .bplcPhoto(storeImgPath)
-                .certPhoto(certImgPath)
+                .bplcPhoto(storeImgDbPath)
+                .certPhoto(certImgDbPath)
+                .menuNm1(menuNm1)
+                .menuPrc1(menuPrc1)
                 .build();
 
         // DB 저장
@@ -178,8 +190,8 @@ public class StoreController {
 
         return ResponseEntity.ok(Map.of(
                 "history", saved,
-                "storeImageUrl", storeImgUrl,
-                "verifyImageUrl", certImgUrl
+                "storeImageUrl", storeImgDbPath,
+                "verifyImageUrl", certImgDbPath
         ));
     }
 
@@ -195,14 +207,14 @@ public class StoreController {
 	     String certImgPath = null;
 
 	     if (storeImage != null && !storeImage.isEmpty()) {
-	         String path = "C:/upload/store/";
+	         String path = "D:/upload/store/";
 	         new File(path).mkdirs();
 	         storeImgPath = path + System.currentTimeMillis() + "_" + storeImage.getOriginalFilename();
 	         storeImage.transferTo(new File(storeImgPath));
 	     }
 
 	     if (verifyImage != null && !verifyImage.isEmpty()) {
-	         String path = "C:/upload/cert/";
+	         String path = "D:/upload/cert/";
 	         new File(path).mkdirs();
 	         certImgPath = path + System.currentTimeMillis() + "_" + verifyImage.getOriginalFilename();
 	         verifyImage.transferTo(new File(certImgPath));
