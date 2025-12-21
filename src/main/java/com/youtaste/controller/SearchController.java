@@ -1,14 +1,17 @@
 package com.youtaste.controller;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.data.repository.query.Param;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.youtaste.domain.dto.RegionListDTO;
+import com.youtaste.domain.dto.SearchStoreDTO;
 import com.youtaste.domain.entity.StoreCategoryEntity;
 import com.youtaste.repository.RegionListRepository;
 import com.youtaste.service.SearchService;
@@ -47,4 +50,40 @@ public class SearchController {
 	public List<RegionListDTO.DongSummary> getAllDongList(@RequestParam("sggCd") String sggCd) {
         return searchService.selectDongList(sggCd); 
     }
+	
+	//맛집 리스트(시군구 기반)
+	@GetMapping("/search/store/sgg")
+	public List<SearchStoreDTO> getStoreListBySgg(@RequestParam("sggCd") String sggCd) {
+		return searchService.selectStoreListBySgg(sggCd);
+	}
+	
+	//맛집 리스트(시도 기반)
+	@GetMapping("/search/store/sido")
+	public List<SearchStoreDTO> getStoreListBySido(@RequestParam("sidoCd") String sidoCd) {
+		return searchService.selectStoreListBySido(sidoCd);
+	}
+	
+	//맛집 리스트(동 기반)
+	@GetMapping("/search/store/dong")
+	public List<SearchStoreDTO> getStoreListByDong(@RequestParam("dongCd") String dongCd) {
+		return searchService.selectStoreListByDong(dongCd);
+	}
+	
+	//맛집 리스트(지도 남서, 북동 좌표 기반)
+	@GetMapping("/search/store/position")
+	public List<SearchStoreDTO> getStoreListByPosition(
+														@RequestParam("swMinLat") BigDecimal swMinLat,
+														@RequestParam("neMaxLat") BigDecimal neMaxLat,
+														@RequestParam("swMinLng") BigDecimal swMinLng,
+														@RequestParam("neMaxLng") BigDecimal neMaxLng
+													) {
+		return searchService.selectStoreListByPosition(swMinLat, neMaxLat, swMinLng, neMaxLng);
+	}
+	
+	//맛집 리스트(전국)
+	@GetMapping("/search/store/all")
+	public List<SearchStoreDTO> getAllStoreList() {
+		return searchService.selectAllStoreList();
+	}
 }
+

@@ -24,8 +24,12 @@ public class StoreCategoryEntity {
             generator = "storecategory_seq_generator"
     )
     @Column(name = "STORE_CAT_NO", nullable = false, columnDefinition = "NUMBER(2)")
-	private int catno; //카테고리 번호
+	private int storeCatNo; //카테고리 번호
 	
 	@Column(name = "STORE_CAT", nullable = false, columnDefinition = "VARCHAR2(30) ")
-	private String catName; //카테고리	
+	private String storeCatName; //카테고리	
+
+	public String getCatNm() {
+		return this.storeCatName;
+	}
 }

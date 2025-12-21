@@ -17,10 +17,12 @@ public class StoreCategoryDTO {
 	
     public static StoreCategoryDTO fromEntity(StoreCategoryEntity entity) {
         return StoreCategoryDTO.builder()
-                .catno(entity.getCatno()) //카테고리 넘버
-                .catName(entity.getCatName()) //카테고리
+                .catno(entity.getStoreCatNo()) //카테고리 넘버
+                .catName(entity.getStoreCatName()) //카테고리
 
                 .build();
     }
+    
+    
 	
 }

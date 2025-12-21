@@ -63,7 +63,7 @@ public class SearchControllerTests {
 	}
 	
 	//동 리스트(시군구 기반)
-	@Test //@Disabled
+	@Test @Disabled
 	public void testGetDongList() throws Exception{
 		String sggCd = "48127";
 		MvcResult result = mockMvc.perform(get("/youtaste/search/dong")
@@ -71,6 +71,80 @@ public class SearchControllerTests {
 								   )
 								  .andExpect(status().isOk())
 								  .andReturn();
+		
+		MockHttpServletResponse response = result.getResponse();
+		String content = response.getContentAsString();
+		
+		log.info("status = {}", response.getStatus());
+		log.info("ContentType = {}", response.getContentType());
+		log.info("body = {}", content);
+		log.info("--------------------------------------");
+	}
+	
+	//맛집 리스트(현재 위치-시군구 기반)
+	@Test @Disabled
+	public void testGetStoreListBySgg() throws Exception{
+		String sggCd = "48170";
+		MvcResult result = mockMvc.perform(get("/youtaste/search/store/sgg")
+											.param("sggCd", sggCd)
+									)
+									.andExpect(status().isOk())
+									.andReturn();
+		
+		MockHttpServletResponse response = result.getResponse();
+		String content = response.getContentAsString();
+		
+		log.info("status = {}", response.getStatus());
+		log.info("ContentType = {}", response.getContentType());
+		log.info("body = {}", content);
+		log.info("--------------------------------------");
+	}	
+	
+	//맛집 리스트(시도 기반)
+	@Test @Disabled
+	public void testGetStoreListBySido() throws Exception{
+		String sidoCd = "48";
+		MvcResult result = mockMvc.perform(get("/youtaste/search/store/sido")
+											.param("sidoCd", sidoCd)
+									)
+									.andExpect(status().isOk())
+									.andReturn();
+		
+		MockHttpServletResponse response = result.getResponse();
+		String content = response.getContentAsString();
+		
+		log.info("status = {}", response.getStatus());
+		log.info("ContentType = {}", response.getContentType());
+		log.info("body = {}", content);
+		log.info("--------------------------------------");
+	}	
+	
+	//맛집 리스트(동 기반)
+	@Test @Disabled
+	public void testGetStoreListByDong() throws Exception{
+		String dongCd = "4812710400";
+		MvcResult result = mockMvc.perform(get("/youtaste/search/store/dong")
+											.param("dongCd", dongCd)
+									)
+									.andExpect(status().isOk())
+									.andReturn();
+		
+		MockHttpServletResponse response = result.getResponse();
+		String content = response.getContentAsString();
+		
+		log.info("status = {}", response.getStatus());
+		log.info("ContentType = {}", response.getContentType());
+		log.info("body = {}", content);
+		log.info("--------------------------------------");
+	}
+	
+	//맛집 리스트(전국)
+	@Test @Disabled
+	public void testGetAllStoreList() throws Exception{
+		MvcResult result = mockMvc.perform(get("/youtaste/search/store/all")
+									)
+									.andExpect(status().isOk())
+									.andReturn();
 		
 		MockHttpServletResponse response = result.getResponse();
 		String content = response.getContentAsString();

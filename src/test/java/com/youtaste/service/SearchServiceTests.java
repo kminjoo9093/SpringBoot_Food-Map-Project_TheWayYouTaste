@@ -9,13 +9,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import com.youtaste.domain.dto.RegionListDTO;
+import com.youtaste.domain.dto.SearchStoreDTO;
 import com.youtaste.domain.entity.ReportEntity;
 import com.youtaste.repository.RegionListRepository;
 
 import lombok.extern.log4j.Log4j2;
 
 @SpringBootTest
-//@AutoConfigureMockMvc  
 @Log4j2
 public class SearchServiceTests {
 	
@@ -52,4 +52,43 @@ public class SearchServiceTests {
 		
 		log.info(">>> 동 리스트 = {}", dongList);
 	}
+	
+	// 맛집 리스트(시군구&사용자 위치 기반)
+	@Test @Disabled
+	void testSelectStoreListBySgg() {
+		String sggCd = "48127";
+		List<SearchStoreDTO> storeList = searchService.selectStoreListBySgg(sggCd);
+		
+		log.info(">>> 시군구 기반 맛집 리스트 = {}", storeList);
+	}
+	
+	//맛집 리스트(시도 기반)
+	@Test @Disabled
+	void testSelectStoreListBySido() {
+		String sidoCd = "48";
+		List<SearchStoreDTO> storeList = searchService.selectStoreListBySido(sidoCd);
+		
+		log.info("맛집 개수 {}", storeList.size());
+		log.info(">>> 시도 기반 맛집 리스트 = {}", storeList);
+	}
+	
+	//맛집 리스트(시도 기반)
+	@Test @Disabled
+	void testSelectStoreListByDong() {
+		String dongCd = "4812710400";
+		List<SearchStoreDTO> storeList = searchService.selectStoreListByDong(dongCd);
+		
+		log.info("맛집 개수 {}", storeList.size());
+		log.info(">>> 읍면동 기반 맛집 리스트 = {}", storeList);
+	}
+	
+	//맛집 리스트(전국)
+	@Test @Disabled
+	void testSelectAllStoreList() {
+		List<SearchStoreDTO> storeList = searchService.selectAllStoreList();
+		
+		log.info("맛집 개수 {}", storeList.size());
+		log.info(">>> 읍면동 기반 맛집 리스트 = {}", storeList);
+	}
+
 }
