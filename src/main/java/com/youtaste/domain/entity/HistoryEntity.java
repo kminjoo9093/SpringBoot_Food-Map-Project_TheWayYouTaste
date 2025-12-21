@@ -93,4 +93,12 @@ public class HistoryEntity {
     
     @Column(name = "AMTY_SRVC", length = 50)
     private String amtySrvc; // 편의사항
+    
+    @Column(name = "MENU_NM_1", nullable = false, length = 1000)
+    private String menuNm1; // 메뉴 명
+    
+    @Column(name = "MENU_PRC_1", nullable = false, length = 1000)
+    private String menuPrc1; // 메뉴 가격
+    
+    
 }
