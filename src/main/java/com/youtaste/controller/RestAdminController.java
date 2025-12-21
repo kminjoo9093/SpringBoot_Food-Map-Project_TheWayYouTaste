@@ -127,6 +127,7 @@ public class RestAdminController {
                         .storeCatNo(history.getStoreCatNo())
                         .bplcPhoto(history.getBplcPhoto())
                         .certPhoto(history.getCertPhoto())
+                        .amtySrvc(history.getAmtySrvc())
                         .build();
 
                     storeService.save(store);
