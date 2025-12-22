@@ -21,5 +21,6 @@ public class ReviewDTO {
     private String evlCn;    // 내용
     private String evlYmd;   // 날짜
     private int likeSum;  // 좋아요 합계
+    private String nickname; // 닉네임
 	
 }
