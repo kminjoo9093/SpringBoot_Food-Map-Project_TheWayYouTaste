@@ -29,7 +29,7 @@ class ReviewRpositoryTest {
                 .evlScr(5)
                 .evlCn("Great service!")
                 .evlYmd("2058-12-12")
-                .likeSum(10)
+                //.likeSum(10)
                 .build();
         
         ReviewEntity savedReview = reviewRepository.save(reviewEntity);

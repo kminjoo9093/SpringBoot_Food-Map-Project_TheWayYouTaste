@@ -69,7 +69,7 @@ public class ReviewEntity {
 	@Column(name ="EVL_YMD", columnDefinition = "CHAR(10)", nullable = false)
 	private String evlYmd; // 평가일
 	
-	@Column(name ="LIKE_SUM", columnDefinition = "NUMBER(5)")
-	private int likeSum; // 평가 좋아요
+//	@Column(name ="LIKE_SUM", columnDefinition = "NUMBER(5)")
+//	private int likeSum; // 평가 좋아요
 	
 }
