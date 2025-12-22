@@ -93,4 +93,10 @@ public class StoreEntity {
     
     @Column(name = "SGG_CD", nullable = false, columnDefinition = "CHAR(5)")
     private String sggCd; // 시군구코드
+
+	// 리뷰 평균
+	public void updateAverage(BigDecimal newAvg) {
+	    this.avg = newAvg;
+	}
+
 }
