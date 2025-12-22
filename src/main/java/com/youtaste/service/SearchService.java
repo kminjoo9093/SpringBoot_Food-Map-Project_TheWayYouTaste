@@ -10,9 +10,11 @@ import org.springframework.data.repository.query.Param;
 import com.youtaste.domain.dto.RegionListDTO;
 import com.youtaste.domain.dto.RegionListDTO.SggSummary;
 import com.youtaste.domain.dto.SearchStoreDTO;
+import com.youtaste.domain.dto.StoreDetailDTO;
 import com.youtaste.domain.entity.NoticeEntity;
 import com.youtaste.domain.entity.RegionEntity;
 import com.youtaste.domain.entity.StoreCategoryEntity;
+import com.youtaste.domain.entity.StoreEntity;
 
 public interface SearchService {
 	
@@ -48,5 +50,9 @@ public interface SearchService {
 														);
 	//맛집 리스트(전국)
 	public List<SearchStoreDTO> selectAllStoreList();
+	
+	//맛집 상세정보
+	public StoreDetailDTO findStoreInfo(Integer storeId);
+	//public Optional<StoreEntity> findStoreInfo(Integer storeId);
 
 }

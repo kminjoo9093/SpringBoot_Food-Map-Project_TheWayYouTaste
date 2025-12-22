@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -13,11 +14,13 @@ import com.youtaste.domain.dto.RegionListDTO.DongSummary;
 import com.youtaste.domain.dto.RegionListDTO.SggSummary;
 import com.youtaste.domain.dto.RegionListDTO.SidoSummary;
 import com.youtaste.domain.dto.SearchStoreDTO;
+import com.youtaste.domain.dto.StoreDetailDTO;
 import com.youtaste.domain.entity.StoreCategoryEntity;
 import com.youtaste.domain.entity.StoreEntity;
 import com.youtaste.repository.RegionListRepository;
 import com.youtaste.repository.SearchRepository;
 import com.youtaste.repository.StoreCategoryRepository;
+import com.youtaste.repository.StoreDetailRepository;
 import com.youtaste.service.SearchService;
 
 import lombok.RequiredArgsConstructor;
@@ -29,6 +32,7 @@ public class SearchServiceImpl implements SearchService{
 	private final StoreCategoryRepository storeCategoryRepository;
 	private final RegionListRepository regionListRepository;
 	private final SearchRepository searchRepository;
+	private final StoreDetailRepository storeDetailRepository;
 	
 	private List<SearchStoreDTO> dtoList(List<StoreEntity> entities) {
 	    List<SearchStoreDTO> list = new ArrayList<>();
@@ -98,35 +102,6 @@ public class SearchServiceImpl implements SearchService{
 	public List<SearchStoreDTO> selectStoreListBySido(String sidoCd) {
 		List<StoreEntity> storeEntityList = searchRepository.selectStoreListBySido(sidoCd);
 		return dtoList(storeEntityList);
-		
-//		List<SearchStoreDTO> storeDtoList = new ArrayList<>();
-//		
-//		for(StoreEntity entity : storeEntityList) {
-//			SearchStoreDTO storeDto = new SearchStoreDTO();
-//			
-//			storeDto.setBplcSn(entity.getBplcSn()); //사업장 일련번호			
-//			storeDto.setAddress(entity.getRoadNmAddr() + entity.getDaddr()); //도로명 + 상세주소
-//			storeDto.setBplcNm(entity.getBplcNm()); // 매장명
-//		    storeDto.setBgngTm(entity.getBgngTm().substring(0,2) + ":" + entity.getBgngTm().substring(2)); // 영업 시작 시간 (HHmmss -> HH:mm)
-//		    storeDto.setDdlnTm(entity.getDdlnTm().substring(0,2) + ":" + entity.getDdlnTm().substring(2)); // 영업 종료 시간 (HHmmss -> HH:mm)
-//		    storeDto.setBplcPhoto(entity.getBplcPhoto());// 가게 사진
-//		    storeDto.setLat(entity.getLat()); //위도
-//		    storeDto.setLot(entity.getLot()); //경도
-//		    storeDto.setStdgCd(entity.getStdgCd()); // 법정동 코드
-//		    storeDto.setAvg(entity.getAvg()); //평점
-//		    storeDto.setStdgCtpvCd(entity.getStdgCtpvCd()); //시도 코드
-//		    //private String amtySrvc; // 편의사항
-//		    storeDto.setSggCd(entity.getSggCd()); //시군구코드
-//		    //매장카테고리명
-//		    if (entity.getStoreCat() != null) {
-//		        // entity.getStoreCat()까지는 객체이므로, 그 안의 실제 이름(getCatNm)을 호출
-//		        storeDto.setStoreCatName(entity.getStoreCat().getCatNm()); 
-//		    }
-//		    
-//		    storeDtoList.add(storeDto);
-//		}
-//		
-//		return storeDtoList;
 	}
 	
 	//맛집 리스트(동 기반)
@@ -160,5 +135,19 @@ public class SearchServiceImpl implements SearchService{
 			List<StoreEntity> storeEntityList = searchRepository.selectAllStoreList();
 			
 			return dtoList(storeEntityList);
+		}
+
+		//맛집 상세정보
+		@Override
+		public StoreDetailDTO findStoreInfo(Integer storeId) {
+			Optional<StoreEntity> entities = storeDetailRepository.selectStoreInfo(storeId);
+			
+			if(entities.isPresent()) {
+				StoreEntity entity = entities.get();
+				StoreDetailDTO storeDto = StoreDetailDTO.fromEntity(entity);
+				return storeDto;
+			}
+			
+			return null;
 		}
 }

@@ -1,6 +1,10 @@
 package com.youtaste.domain.entity;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -25,7 +29,7 @@ public class StoreEntity {
             strategy = GenerationType.SEQUENCE,
             generator = "store_seq_generator"
     )
-    @Column(name = "BPLC_SN", nullable = false)
+    @Column(name = "BPLC_SN", nullable = false, insertable = false, updatable = false) //조인 방지
     private int bplcSn; // 사업장 일련번호
 
     @Column(name = "USER_SN", nullable = false)
@@ -101,5 +105,23 @@ public class StoreEntity {
 
 	public StoreCategoryEntity getStoreCatName() {
 		return this.storeCat;
+	}
+	
+	//메뉴 조인 컬럼 추가
+    @OneToMany(fetch = FetchType.LAZY) // 다대일 관계
+    @JoinColumn(name = "BPLC_SN", insertable = true, updatable = true) // 외래키 컬럼명(매장번호)
+    private List<MenuEntity> menuList = new ArrayList<>();
+
+	public Map<String, Integer> getMenuMap() {
+		Map<String, Integer> menuMap = new HashMap<>();
+		
+	    if(this.menuList == null) {
+	    	return menuMap;
+	    }
+	    
+	    for(MenuEntity menu : this.menuList) {
+	    	menuMap.put(menu.getMenuNm(), menu.getMenuPrc());
+	    }
+	    return menuMap;
 	}
 }

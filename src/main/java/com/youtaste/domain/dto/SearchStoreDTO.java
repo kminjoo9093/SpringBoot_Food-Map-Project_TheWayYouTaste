@@ -54,7 +54,7 @@ public class SearchStoreDTO {
                 .avg(entity.getAvg()) // 평점
                 .stdgCtpvCd(entity.getStdgCtpvCd()) // 시도 코드
                 .sggCd(entity.getSggCd()) // 시군구코드
-                // 카테고리 엔티티가 연결되어 있다면 이름을 가져옴
+                // 카테고리 엔티티와 연결되어 있다면 이름을 가져옴
                 .storeCatName(entity.getStoreCat() != null ? entity.getStoreCat().getStoreCatName() : "")
                 
                 .build();

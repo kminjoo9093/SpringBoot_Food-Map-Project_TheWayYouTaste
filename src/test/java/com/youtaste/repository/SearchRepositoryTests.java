@@ -1,6 +1,7 @@
 package com.youtaste.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -14,7 +15,6 @@ import com.youtaste.domain.entity.StoreEntity;
 import lombok.extern.log4j.Log4j2;
 
 @SpringBootTest
-//@AutoConfigureMockMvc  
 @Log4j2
 public class SearchRepositoryTests  {
 
@@ -26,6 +26,9 @@ public class SearchRepositoryTests  {
 	
 	@Autowired
 	SearchRepository searchRepository;
+	
+	@Autowired
+	StoreDetailRepository storeDetailRepository;
 	
 	//음식 카테고리 리스트
 	@Test @Disabled
@@ -45,13 +48,10 @@ public class SearchRepositoryTests  {
 	@Test @Disabled
 	void testSelectSggList() {
 		
-		// 1. 테스트할 시도 코드 준비 (예: 경남 '48' 또는 서울 '11')
 	    String sidoCd = "48"; 
 
-	    // 2. 파라미터를 넣어서 호출
 	    List<RegionListDTO.SggSummary> sggList = regionListRepository.selectSggList(sidoCd);
 	    
-	    // 3. 결과 검증 및 출력
 	    if (sggList.isEmpty()) {
 	        log.info("조회된 시군구가 없습니다. (시도코드: " + sidoCd + ")");
 	    } else {
@@ -128,4 +128,18 @@ public class SearchRepositoryTests  {
 			log.info("음식점 이름 --> " + store.getBplcNm() + "음식점 번호 --> " + store.getBplcSn());
 		});
 	}
+	
+	//맛집 상세 메뉴 리스트
+	@Test @Disabled
+	void testSelectMenuList() {
+		Integer storeId = 43;
+		Optional<StoreEntity> storeInfo = storeDetailRepository.selectStoreInfo(storeId);
+		
+		storeDetailRepository.selectStoreInfo(storeId)
+		    .ifPresent(store -> {
+		        log.info("매장명: " + store.getBplcNm());
+		        log.info("메뉴: " + store.getMenuMap());
+	    });
+	}
+	
 }

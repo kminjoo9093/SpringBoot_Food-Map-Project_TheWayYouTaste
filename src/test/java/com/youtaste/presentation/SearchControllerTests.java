@@ -1,7 +1,6 @@
 package com.youtaste.presentation;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import org.junit.jupiter.api.Disabled;
@@ -141,6 +140,7 @@ public class SearchControllerTests {
 	//맛집 리스트(전국)
 	@Test @Disabled
 	public void testGetAllStoreList() throws Exception{
+
 		MvcResult result = mockMvc.perform(get("/youtaste/search/store/all")
 									)
 									.andExpect(status().isOk())
@@ -154,4 +154,23 @@ public class SearchControllerTests {
 		log.info("body = {}", content);
 		log.info("--------------------------------------");
 	}
+	
+	@Test @Disabled
+	public void testFingStoreInfo() throws Exception{
+		int storeId = 43;
+		MvcResult result = mockMvc.perform(get("/youtaste/search/store/detail")
+											.param("storeId", storeId+"")
+									)
+									.andExpect(status().isOk())
+									.andReturn();
+		
+		MockHttpServletResponse response = result.getResponse();
+		String content = response.getContentAsString();
+		
+		log.info("status = {}", response.getStatus());
+		log.info("ContentType = {}", response.getContentType());
+		log.info("body = {}", content);
+		log.info("--------------------------------------");
+	}
+	
 }

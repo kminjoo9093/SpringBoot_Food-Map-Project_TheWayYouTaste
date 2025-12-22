@@ -2,9 +2,7 @@ package com.youtaste.controller;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
 
-import org.springframework.data.repository.query.Param;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -12,8 +10,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.youtaste.domain.dto.RegionListDTO;
 import com.youtaste.domain.dto.SearchStoreDTO;
+import com.youtaste.domain.dto.StoreDetailDTO;
 import com.youtaste.domain.entity.StoreCategoryEntity;
-import com.youtaste.repository.RegionListRepository;
 import com.youtaste.service.SearchService;
 
 import lombok.RequiredArgsConstructor;
@@ -84,6 +82,12 @@ public class SearchController {
 	@GetMapping("/search/store/all")
 	public List<SearchStoreDTO> getAllStoreList() {
 		return searchService.selectAllStoreList();
+	}
+	
+	//맛집 상세정보
+	@GetMapping("/search/store/detail")
+	public StoreDetailDTO findStoreInfo(@RequestParam("storeId") Integer storeId){
+		return searchService.findStoreInfo(storeId);
 	}
 }
 

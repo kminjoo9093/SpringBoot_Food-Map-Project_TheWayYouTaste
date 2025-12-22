@@ -1,7 +1,6 @@
 package com.youtaste.service;
 
 import java.util.List;
-import java.util.Map;
 
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -10,8 +9,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import com.youtaste.domain.dto.RegionListDTO;
 import com.youtaste.domain.dto.SearchStoreDTO;
-import com.youtaste.domain.entity.ReportEntity;
-import com.youtaste.repository.RegionListRepository;
+import com.youtaste.domain.dto.StoreDetailDTO;
 
 import lombok.extern.log4j.Log4j2;
 
@@ -89,6 +87,22 @@ public class SearchServiceTests {
 		
 		log.info("맛집 개수 {}", storeList.size());
 		log.info(">>> 읍면동 기반 맛집 리스트 = {}", storeList);
+	}
+	
+	//맛집 상세정보
+	@Test @Disabled
+	void findStoreInfo() {
+		int storeId = 43;
+		StoreDetailDTO storeInfo = searchService.findStoreInfo(storeId);
+		
+		log.info("매장 번호 --> {}" , storeInfo.getBplcSn());
+		log.info("메뉴 --> {}", storeInfo.getMenuObj());
+		
+//		searchService.findStoreInfo(storeId)
+//		 .ifPresent(store -> {
+//		        log.info("매장명: " + store.getBplcNm());
+//		        log.info("메뉴: " + store.getMenuMap());
+//		 });
 	}
 
 }

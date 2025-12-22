@@ -33,7 +33,7 @@ public class MenuEntity {
     private String menuNm; // 메뉴 명
 
     @Column(name = "MENU_PRC", nullable = false, length = 100)
-    private int menuPrc; // 신고 제목
+    private int menuPrc; // 가격
 
 
 }
