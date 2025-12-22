@@ -19,14 +19,19 @@ import org.springframework.web.bind.annotation.RestController;
 import com.youtaste.domain.entity.NoticeEntity;
 import com.youtaste.domain.entity.ReportEntity;
 import com.youtaste.domain.entity.StoreEntity;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.youtaste.domain.entity.HistoryEntity;
 import com.youtaste.domain.entity.MemberNoticeEntity;
+import com.youtaste.domain.entity.MenuEntity;
 import com.youtaste.service.NoticeService;
 import com.youtaste.service.RegionService;
 import com.youtaste.service.ReportService;
 import com.youtaste.service.StoreService;
 import com.youtaste.service.HistoryService;
 import com.youtaste.service.MemberNoticeService;
+import com.youtaste.service.MenuService;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
@@ -43,6 +48,7 @@ public class RestAdminController {
     private final HistoryService historyService;
     private final StoreService storeService;
     private final RegionService regionService;
+    private final MenuService menuService;
 
     @GetMapping("/reports")
     public List<ReportEntity> findAllReports() {
@@ -92,13 +98,6 @@ public class RestAdminController {
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
-    @PutMapping("/test/{bplcSn}")
-    public ResponseEntity<?> updateRegisterStatus2(
-    		@PathVariable("bplcSn")  Integer bplcSn, @RequestBody NoticeEntity updateData) {
-    	log.info("{}",bplcSn);
-    	log.info("{}",updateData);
-        return ResponseEntity.ok().build();
-    }
     
     @PutMapping("/register/{bplcSn}")
     @Transactional
@@ -108,13 +107,13 @@ public class RestAdminController {
 
         return historyService.findById(bplcSn)
             .map(history -> {
-
-                // ✅ 승인 처리
+            	ObjectMapper objectMapper = new ObjectMapper();
+                // 승인 처리
                 if ("Y".equals(updateData.getPrcsYn())) {
                 	
                 	regionService.processRegionFromHistory(history);
 
-                    //  history → store 저장
+                    //  history > store 저장
                     StoreEntity store = StoreEntity.builder()
                         .userSn(history.getUserSn())
                         .brno(history.getBrno())
@@ -126,14 +125,18 @@ public class RestAdminController {
                         .sggCd(history.getSggCd())
                         .daddr(history.getDaddr())
                         .bgngTm(history.getBgngTm())
+                        .userReg(history.getUserReg())
+                        .bzmnReg(history.getBzmnReg())
                         .ddlnTm(history.getDdlnTm())
                         .lat(updateData.getLat())   // 추가
                         .lot(updateData.getLot())
                         .storeCatNo(history.getStoreCatNo())
                         .bplcPhoto(history.getBplcPhoto())
+                        .certPhoto(history.getCertPhoto())
+                        .amtySrvc(history.getAmtySrvc())
                         .build();
 
-                    storeService.save(store);
+                    StoreEntity savedStore = storeService.save(store);
 
                     //  관리자 공지사항 저장 (가게 등록)
                     NoticeEntity notice = NoticeEntity.builder()
@@ -142,16 +145,38 @@ public class RestAdminController {
                         .notiCn(updateData.getNotiCn())
                         .prcsRegYmd(LocalDateTime.now())
                         .prcsYn("Y")
-                        .dclrCatNo(6) // ✅ 가게 등록
+                        .dclrCatNo(6) //  가게 등록
                         .build();
 
                     noticeService.save(notice);
+                    
+                 // 메뉴 저장 
+                    // History에 저장된 "["메뉴1","메뉴2"]" 형태의 문자열을 List로 변환
+                    try {
+                    List<String> menuNames = objectMapper.readValue(history.getMenuNm1(), new TypeReference<List<String>>(){});
+                    List<String> menuPrices = objectMapper.readValue(history.getMenuPrc1(), new TypeReference<List<String>>(){});
+
+                    // 메뉴 개수만큼 반복하며 개별 저장
+                    for (int i = 0; i < menuNames.size(); i++) {
+                        MenuEntity menu = MenuEntity.builder()
+                            .bplcSn(savedStore.getBplcSn()) // 가게 일련번호
+                            .menuNm(menuNames.get(i))     // 리스트에서 하나씩 꺼냄
+                            .menuPrc(Integer.parseInt(menuPrices.get(i))) // 문자열 가격을 숫자로 변환
+                            .build();
+                        
+                        // menuService가 있다면 사용, 없다면 레포지토리를 통해 저장
+                        menuService.save(menu); 
+                    }
+                }catch(JsonProcessingException e) {
+                    log.error("메뉴 데이터 파싱 실패: {}", e.getMessage());
+                    return ResponseEntity.status(500).body(Map.of("message", "메뉴 데이터 형식이 올바르지 않습니다."));
+                }
                     historyService.delete(history.getBplcSn());
 
                     return ResponseEntity.ok(Map.of("message", "승인 처리 완료"));
                 }
 
-                // ❌ 반려 처리
+                //  반려 처리
                 if ("N".equals(updateData.getPrcsYn())) {
 
                     MemberNoticeEntity userNotice = MemberNoticeEntity.builder()
@@ -186,7 +211,6 @@ public class RestAdminController {
         return historyService.findById(userSn)
                 .orElseThrow(() -> new RuntimeException("데이터 없음"));
     }
-
     
     @GetMapping("/member-notices")
     public List<MemberNoticeEntity> findUserNotices(@RequestParam("userSn") Integer userSn) {

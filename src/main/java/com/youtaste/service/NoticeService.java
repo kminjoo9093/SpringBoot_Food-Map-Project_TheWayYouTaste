@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import com.youtaste.domain.entity.NoticeEntity;
 
+
 public interface NoticeService {
 	public List<NoticeEntity> findAll(); 
 	NoticeEntity save(NoticeEntity notice);

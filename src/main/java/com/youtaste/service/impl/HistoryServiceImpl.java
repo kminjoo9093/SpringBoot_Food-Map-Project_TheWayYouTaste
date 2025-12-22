@@ -40,6 +40,4 @@ public class HistoryServiceImpl implements HistoryService {
 		historyRepository.deleteById(bplcSn);
 	}
 
-	
-
 }

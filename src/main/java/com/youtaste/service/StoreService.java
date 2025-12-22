@@ -11,4 +11,5 @@ import com.youtaste.domain.entity.StoreEntity;
 public interface StoreService {
 	Optional<StoreEntity> findById(int bplcSn);
 	StoreEntity save(StoreEntity store);
+	Optional<StoreEntity> findByBrno(String brno);
 }
