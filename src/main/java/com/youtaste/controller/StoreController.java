@@ -1,4 +1,4 @@
-package com.kdt11.controller;
+package com.youtaste.controller;
 
 import org.springframework.web.bind.annotation.*;
 
