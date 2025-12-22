@@ -155,10 +155,9 @@ public class SearchServiceImpl implements SearchService{
 
 		@Override
 		public List<SearchStoreDTO> selectStoreListByKeyword(String name) {
-		    // 1. 레포지토리에서 키워드(name)가 포함된 엔티티 리스트를 가져옵니다.
 		    List<StoreEntity> storeEntityList = storeRepository.findByBplcNmContaining(name);
 
-		    // 2. 이미 클래스 내부에 정의된 dtoList 메서드를 호출하여 DTO 변환 및 null 체크를 한 번에 처리합니다.
+		    //DTO 변환 및 null 체크
 		    return dtoList(storeEntityList);
 		}
 }
