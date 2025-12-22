@@ -19,7 +19,7 @@ public class WebConfig implements WebMvcConfigurer{
 					;
 	}
 	
-	@Override
+
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         // 브라우저 주소창의 /uploads/** 패턴을 D:/upload/ 폴더와 연결
         registry.addResourceHandler("/uploads/**")

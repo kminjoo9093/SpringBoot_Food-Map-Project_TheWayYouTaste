@@ -31,7 +31,7 @@ public class HistoryEntity {
     @Column(name = "USER_SN", nullable = false)
     private int userSn; // 사용자 일련번호
 
-    @Column(name = "BRNO", nullable = false, length = 10)
+    @Column(name = "BRNO", nullable = false, columnDefinition = "CHAR(10)")
     private String brno; // 사업자 등록번호
 
     @Column(name = "RPRSV_NM", length = 100)
@@ -85,7 +85,7 @@ public class HistoryEntity {
     @Column(name = "CTPV_NM", nullable = false, length = 40)
     private String ctpvNm; // 시도 명
     
-    @Column(name = "SGG_NM", length = 40)
+    @Column(name = "SGG_NM", nullable = false, length = 40)
     private String sggNm; // 시군구 명
     
     @Column(name = "SGG_CD", nullable = false, columnDefinition = "CHAR(5)")
@@ -99,6 +99,6 @@ public class HistoryEntity {
     
     @Column(name = "MENU_PRC_1", nullable = false, length = 1000)
     private String menuPrc1; // 메뉴 가격
-    
-    
+
+
 }

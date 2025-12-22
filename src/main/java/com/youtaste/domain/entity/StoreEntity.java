@@ -97,6 +97,7 @@ public class StoreEntity {
     
     @Column(name = "SGG_CD", nullable = false, columnDefinition = "CHAR(5)")
     private String sggCd; // 시군구코드
+
     
     //스토어 카테고리 조인 컬럼 추가
     @ManyToOne(fetch = FetchType.LAZY) // 다대일 관계
@@ -123,5 +124,10 @@ public class StoreEntity {
 	    	menuMap.put(menu.getMenuNm(), menu.getMenuPrc());
 	    }
 	    return menuMap;
+	}
+
+	// 리뷰 평균
+	public void updateAverage(BigDecimal newAvg) {
+	    this.avg = newAvg;
 	}
 }
