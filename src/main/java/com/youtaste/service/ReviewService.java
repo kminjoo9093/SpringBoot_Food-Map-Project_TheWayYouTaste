@@ -27,6 +27,7 @@ public interface ReviewService {
                 .evlPhoto3(entity.getEvlPhoto3())
                 .evlYmd(entity.getEvlYmd())
                 .likeSum(entity.getLikeSum())
+                .nickname("알 수 없음") // 기본값
                 .build();
     }
     

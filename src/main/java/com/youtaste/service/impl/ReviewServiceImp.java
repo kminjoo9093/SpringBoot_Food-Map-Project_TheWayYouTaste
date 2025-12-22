@@ -5,6 +5,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.youtaste.domain.dto.ReviewDTO;
 import com.youtaste.domain.entity.ReviewEntity;
+import com.youtaste.repository.MembershipRepository;
 import com.youtaste.repository.ReviewRepository;
 import com.youtaste.repository.StoreRepository;
 import com.youtaste.service.ReviewService;
@@ -14,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -23,6 +25,7 @@ public class ReviewServiceImp implements ReviewService {
     
     private final ReviewRepository reviewRepository;
     private final StoreRepository storeRepository;
+    private final MembershipRepository membershipRepository;
 
     @Override
     public int register(ReviewDTO dto) {
@@ -61,8 +64,17 @@ public class ReviewServiceImp implements ReviewService {
     @Transactional(readOnly = true)
     public List<ReviewDTO> getReviewsByStoreId(int bplcSn) {
         List<ReviewEntity> reviews = reviewRepository.findByBplcSnOrderByEvlSnDesc(bplcSn);
+        
         return reviews.stream()
-                .map(this::entityToDto)
+                .map(entity -> {
+                    ReviewDTO dto = entityToDto(entity);
+                    
+                    // MembershipRepository를 통해 닉네임 조회
+                    Optional<String> nicknameOpt = membershipRepository.findNicknameByUserSn(entity.getUserSn());
+                    dto.setNickname(nicknameOpt.orElse("알 수 없음"));
+                    
+                    return dto;
+                })
                 .collect(Collectors.toList());
     }
     
