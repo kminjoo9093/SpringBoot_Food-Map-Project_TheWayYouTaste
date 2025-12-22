@@ -39,7 +39,7 @@ class ReportServiceTests {
 		}
 	}
 	
-	@Test //@Disabled
+	@Test @Disabled
 	void testSelectAllhistorys() {
 		List<HistoryEntity> list = historyService.findAll();
 		

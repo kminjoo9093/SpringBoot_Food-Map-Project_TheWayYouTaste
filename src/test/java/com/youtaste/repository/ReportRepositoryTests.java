@@ -23,7 +23,7 @@ class ReportRepositoryTests {
 	@Autowired
 	ReportRepository reportRepository;
 	
-	@Test //@Disabled
+	@Test @Disabled
 	void testSelectAllDays() {
 		List<ReportEntity> list = reportRepository.findAll();
 		

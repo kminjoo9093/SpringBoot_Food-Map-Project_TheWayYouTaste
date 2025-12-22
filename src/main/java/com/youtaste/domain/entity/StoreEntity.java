@@ -1,6 +1,10 @@
 package com.youtaste.domain.entity;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -25,7 +29,7 @@ public class StoreEntity {
             strategy = GenerationType.SEQUENCE,
             generator = "store_seq_generator"
     )
-    @Column(name = "BPLC_SN", nullable = false)
+    @Column(name = "BPLC_SN", nullable = false, insertable = false, updatable = false) //조인 방지
     private int bplcSn; // 사업장 일련번호
 
     @Column(name = "USER_SN", nullable = false)
@@ -52,7 +56,7 @@ public class StoreEntity {
     @Column(name = "DDLN_TM", columnDefinition = "CHAR(6)")
     private String ddlnTm; // 영업 종료 시간 (HHmmss)
 
-    @Column(name = "STORE_CAT_NO", nullable = false)
+    @Column(name = "STORE_CAT_NO", nullable = false, insertable = false, updatable = false) //조인 방지
     private int storeCatNo; // 매장 카테고리 번호
 
     @Column(name = "USER_REG")
@@ -94,9 +98,36 @@ public class StoreEntity {
     @Column(name = "SGG_CD", nullable = false, columnDefinition = "CHAR(5)")
     private String sggCd; // 시군구코드
 
+    
+    //스토어 카테고리 조인 컬럼 추가
+    @ManyToOne(fetch = FetchType.LAZY) // 다대일 관계
+    @JoinColumn(name = "STORE_CAT_NO", insertable = true, updatable = true) // 외래키 컬럼명(카테고리 넘버)
+    private StoreCategoryEntity storeCat;
+
+	public StoreCategoryEntity getStoreCatName() {
+		return this.storeCat;
+	}
+	
+	//메뉴 조인 컬럼 추가
+    @OneToMany(fetch = FetchType.LAZY) // 다대일 관계
+    @JoinColumn(name = "BPLC_SN", insertable = true, updatable = true) // 외래키 컬럼명(매장번호)
+    private List<MenuEntity> menuList = new ArrayList<>();
+
+	public Map<String, Integer> getMenuMap() {
+		Map<String, Integer> menuMap = new HashMap<>();
+		
+	    if(this.menuList == null) {
+	    	return menuMap;
+	    }
+	    
+	    for(MenuEntity menu : this.menuList) {
+	    	menuMap.put(menu.getMenuNm(), menu.getMenuPrc());
+	    }
+	    return menuMap;
+	}
+
 	// 리뷰 평균
 	public void updateAverage(BigDecimal newAvg) {
 	    this.avg = newAvg;
 	}
-
 }
