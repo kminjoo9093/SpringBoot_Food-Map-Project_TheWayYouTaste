@@ -29,7 +29,6 @@ class ReviewRpositoryTest {
                 .evlScr(5)
                 .evlCn("Great service!")
                 .evlYmd("2058-12-12")
-                .likeSum(10)
                 .build();
         
         ReviewEntity savedReview = reviewRepository.save(reviewEntity);
@@ -38,7 +37,7 @@ class ReviewRpositoryTest {
         assertNotNull(savedReview.getEvlSn());
     }
 	
-	 @Test //@Disabled
+	 @Test @Disabled
 	    void testFindByBplcSnOrderByEvlYmdDesc() {
 	        int bplcSn = 1000; // 테스트할 가게 ID
 

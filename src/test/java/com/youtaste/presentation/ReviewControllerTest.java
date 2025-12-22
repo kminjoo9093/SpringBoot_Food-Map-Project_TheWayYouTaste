@@ -50,7 +50,7 @@ class ReviewControllerTest {
     
     @Test
     public void testGetReviews() throws Exception {
-        mockMvc.perform(get("/api/reviews/1000"))
+        mockMvc.perform(get("/api/review/1000"))
                .andExpect(status().isOk())
                .andExpect(jsonPath("$").isArray())
                .andDo(print());
