@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import com.youtaste.domain.dto.SearchStoreDTO;
 import com.youtaste.domain.entity.StoreEntity;
 
 public interface SearchRepository extends JpaRepository<StoreEntity, Integer> {
@@ -39,5 +40,7 @@ public interface SearchRepository extends JpaRepository<StoreEntity, Integer> {
 	//맛집 리스트 (전국)
 	@Query("SELECT s FROM StoreEntity s JOIN FETCH s.storeCat scat")
 	List<StoreEntity> selectAllStoreList();
+
+	
 }
 

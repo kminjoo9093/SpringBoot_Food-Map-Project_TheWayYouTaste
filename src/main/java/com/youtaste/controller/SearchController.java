@@ -89,5 +89,12 @@ public class SearchController {
 	public StoreDetailDTO findStoreInfo(@RequestParam("storeId") Integer storeId){
 		return searchService.findStoreInfo(storeId);
 	}
+	
+	// 맛집 검색(식당명 기반)
+	@GetMapping("/search/store/keyword")
+	public List<SearchStoreDTO> getStoreListByKeyword(@RequestParam("name") String name) {
+	    log.info("검색어 기반 맛집 조회: {}", name);
+	    return searchService.selectStoreListByKeyword(name);
+	}
 }
 

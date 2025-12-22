@@ -55,4 +55,6 @@ public interface SearchService {
 	public StoreDetailDTO findStoreInfo(Integer storeId);
 	//public Optional<StoreEntity> findStoreInfo(Integer storeId);
 
+	public List<SearchStoreDTO> selectStoreListByKeyword(String name);
+
 }

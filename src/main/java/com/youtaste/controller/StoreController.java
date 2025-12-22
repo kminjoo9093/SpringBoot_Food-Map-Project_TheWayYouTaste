@@ -82,7 +82,7 @@ public class StoreController {
             @RequestParam("menuPrc1") String menuPrc1,
             @RequestParam("registerType") String registerType, // "USER" or "BUSINESS"
             @RequestPart(value = "storeImage", required = false) MultipartFile storeImage,
-            @RequestPart(value = "VerifyImage", required = false) MultipartFile verifyImage
+            @RequestPart(value = "verifyImage", required = false) MultipartFile verifyImage
     ) throws Exception {
 
         Optional<StoreEntity> existingOpt = storeService.findByBrno(brno.trim());
@@ -197,35 +197,35 @@ public class StoreController {
 
 
 	 
-	 @PostMapping("/upload-images")
-	 public ResponseEntity<?> uploadStoreImages(
-	         @RequestParam("storeImage") MultipartFile storeImage,
-	         @RequestParam("verifyImage") MultipartFile verifyImage
-	 ) throws Exception {
-
-	     String storeImgPath = null;
-	     String certImgPath = null;
-
-	     if (storeImage != null && !storeImage.isEmpty()) {
-	         String path = "D:/upload/store/";
-	         new File(path).mkdirs();
-	         storeImgPath = path + System.currentTimeMillis() + "_" + storeImage.getOriginalFilename();
-	         storeImage.transferTo(new File(storeImgPath));
-	     }
-
-	     if (verifyImage != null && !verifyImage.isEmpty()) {
-	         String path = "D:/upload/cert/";
-	         new File(path).mkdirs();
-	         certImgPath = path + System.currentTimeMillis() + "_" + verifyImage.getOriginalFilename();
-	         verifyImage.transferTo(new File(certImgPath));
-	     }
-
-	     return ResponseEntity.ok(Map.of(
-	             "storeImagePath", storeImgPath,
-	             "certImagePath", certImgPath
-	     ));
-	 }
-	
+//	 @PostMapping("/upload-images")
+//	 public ResponseEntity<?> uploadStoreImages(
+//	         @RequestParam("storeImage") MultipartFile storeImage,
+//	         @RequestParam("verifyImage") MultipartFile verifyImage
+//	 ) throws Exception {
+//
+//	     String storeImgPath = null;
+//	     String certImgPath = null;
+//
+//	     if (storeImage != null && !storeImage.isEmpty()) {
+//	         String path = "D:/upload/store/";
+//	         new File(path).mkdirs();
+//	         storeImgPath = path + System.currentTimeMillis() + "_" + storeImage.getOriginalFilename();
+//	         storeImage.transferTo(new File(storeImgPath));
+//	     }
+//
+//	     if (verifyImage != null && !verifyImage.isEmpty()) {
+//	         String path = "D:/upload/cert/";
+//	         new File(path).mkdirs();
+//	         certImgPath = path + System.currentTimeMillis() + "_" + verifyImage.getOriginalFilename();
+//	         verifyImage.transferTo(new File(certImgPath));
+//	     }
+//
+//	     return ResponseEntity.ok(Map.of(
+//	             "storeImagePath", storeImgPath,
+//	             "certImagePath", certImgPath
+//	     ));
+//	 }
+//	
 	
 	
 	
