@@ -21,6 +21,7 @@ import com.youtaste.repository.RegionListRepository;
 import com.youtaste.repository.SearchRepository;
 import com.youtaste.repository.StoreCategoryRepository;
 import com.youtaste.repository.StoreDetailRepository;
+import com.youtaste.repository.StoreRepository;
 import com.youtaste.service.SearchService;
 
 import lombok.RequiredArgsConstructor;
@@ -33,6 +34,7 @@ public class SearchServiceImpl implements SearchService{
 	private final RegionListRepository regionListRepository;
 	private final SearchRepository searchRepository;
 	private final StoreDetailRepository storeDetailRepository;
+	private final StoreRepository storeRepository;
 	
 	private List<SearchStoreDTO> dtoList(List<StoreEntity> entities) {
 	    List<SearchStoreDTO> list = new ArrayList<>();
@@ -149,5 +151,13 @@ public class SearchServiceImpl implements SearchService{
 			}
 			
 			return null;
+		}
+
+		@Override
+		public List<SearchStoreDTO> selectStoreListByKeyword(String name) {
+		    List<StoreEntity> storeEntityList = storeRepository.findByBplcNmContaining(name);
+
+		    //DTO 변환 및 null 체크
+		    return dtoList(storeEntityList);
 		}
 }

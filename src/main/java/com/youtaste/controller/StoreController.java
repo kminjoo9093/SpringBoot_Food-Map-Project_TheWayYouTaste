@@ -77,7 +77,7 @@ public class StoreController {
             @RequestParam("bzmnReg") int bzmnReg,
             @RequestParam("openTime") String openTime,
             @RequestParam("closeTime") String closeTime,
-            @RequestParam("category") int category,
+            @RequestParam("storeCatNo") int storeCatNo,
             @RequestParam("convenience") String convenience,
             @RequestParam("menuNm1") String menuNm1,
             @RequestParam("menuPrc1") String menuPrc1,
@@ -171,7 +171,7 @@ public class StoreController {
                 .bplcTelno(storeTel)
                 .bgngTm(openTime.replace(":", ""))
                 .ddlnTm(closeTime.replace(":", ""))
-                .storeCatNo(category)
+                .storeCatNo(storeCatNo)
                 .userReg(userReg)
                 .bzmnReg(bzmnReg)
                 .prcsRegYmd(LocalDate.now())
@@ -197,39 +197,4 @@ public class StoreController {
                 "verifyImageUrl", certImgDbPath
         ));
     }
-
-
-	 
-	 @PostMapping("/upload-images")
-	 public ResponseEntity<?> uploadStoreImages(
-	         @RequestParam("storeImage") MultipartFile storeImage,
-	         @RequestParam("verifyImage") MultipartFile verifyImage
-	 ) throws Exception {
-
-	     String storeImgPath = null;
-	     String certImgPath = null;
-
-	     if (storeImage != null && !storeImage.isEmpty()) {
-	         String path = "D:/upload/store/";
-	         new File(path).mkdirs();
-	         storeImgPath = path + System.currentTimeMillis() + "_" + storeImage.getOriginalFilename();
-	         storeImage.transferTo(new File(storeImgPath));
-	     }
-
-	     if (verifyImage != null && !verifyImage.isEmpty()) {
-	         String path = "D:/upload/cert/";
-	         new File(path).mkdirs();
-	         certImgPath = path + System.currentTimeMillis() + "_" + verifyImage.getOriginalFilename();
-	         verifyImage.transferTo(new File(certImgPath));
-	     }
-
-	     return ResponseEntity.ok(Map.of(
-	             "storeImagePath", storeImgPath,
-	             "certImagePath", certImgPath
-	     ));
-	 }
-	
-	
-	
-	
 }

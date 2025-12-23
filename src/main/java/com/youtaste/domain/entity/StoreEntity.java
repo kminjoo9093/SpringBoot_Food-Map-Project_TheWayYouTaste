@@ -56,7 +56,7 @@ public class StoreEntity {
     @Column(name = "DDLN_TM", columnDefinition = "CHAR(6)")
     private String ddlnTm; // 영업 종료 시간 (HHmmss)
 
-    @Column(name = "STORE_CAT_NO", nullable = false, insertable = false, updatable = false) //조인 방지
+    @Column(name = "STORE_CAT_NO", nullable = false) //조인 방지
     private int storeCatNo; // 매장 카테고리 번호
 
     @Column(name = "USER_REG")
@@ -101,7 +101,7 @@ public class StoreEntity {
     
     //스토어 카테고리 조인 컬럼 추가
     @ManyToOne(fetch = FetchType.LAZY) // 다대일 관계
-    @JoinColumn(name = "STORE_CAT_NO", insertable = true, updatable = true) // 외래키 컬럼명(카테고리 넘버)
+    @JoinColumn(name = "STORE_CAT_NO", insertable = false, updatable = false) // 외래키 컬럼명(카테고리 넘버)
     private StoreCategoryEntity storeCat;
 
 	public StoreCategoryEntity getStoreCatName() {
