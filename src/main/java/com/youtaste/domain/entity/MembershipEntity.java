@@ -1,20 +1,9 @@
 package com.youtaste.domain.entity;
 
-import java.time.LocalDateTime;
+import java.util.Date;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.SequenceGenerator;
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
 @Table(name = "MEMBERSHIP")
@@ -26,13 +15,13 @@ import lombok.ToString;
 @ToString
 @SequenceGenerator(
         name = "user_seq_generator",
-        sequenceName = "Membership_SEQ", // 오라클 시퀀스명
+        sequenceName = "Membership_SEQ", 
         allocationSize = 1
 )
 public class MembershipEntity {
-	
-	@Id
-	@GeneratedValue(
+    
+    @Id
+    @GeneratedValue(
             strategy = GenerationType.SEQUENCE,
             generator = "user_seq_generator"
     )
@@ -51,14 +40,14 @@ public class MembershipEntity {
     @Column(name = "USER_NM", nullable = false, length = 10)
     private String userNm;
 
-    @Column(name = "USER_MBL_TELNO", nullable = false, length=11)
+    @Column(name = "USER_MBL_TELNO", nullable = false, length = 11)
     private String userMblTelno;
 
     @Column(name = "FRST_REG_DT", nullable = false, columnDefinition = "CHAR(14)")
     private String frstRegDt;
 
     @Column(name = "LAST_MDFCN_DT")
-    private LocalDateTime lastMdfcnDt;
+    private Date lastMdfcnDt;
 
     @Column(name = "AUTHRT_YN", length = 1, columnDefinition = "CHAR(1)")
     private String authrtYn;
