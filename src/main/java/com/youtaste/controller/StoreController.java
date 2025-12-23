@@ -64,6 +64,7 @@ public class StoreController {
             @RequestParam("brno") String brno,
             @RequestParam(value = "owner", required = false) String owner,
             @RequestParam("storeName") String storeName,
+            @RequestParam("storeTel") String storeTel,
             @RequestParam("roadAddress") String roadAddress,
             @RequestParam("detailAddress") String detailAddress,
             @RequestParam("sido") String sido,
@@ -82,7 +83,7 @@ public class StoreController {
             @RequestParam("menuPrc1") String menuPrc1,
             @RequestParam("registerType") String registerType, // "USER" or "BUSINESS"
             @RequestPart(value = "storeImage", required = false) MultipartFile storeImage,
-            @RequestPart(value = "VerifyImage", required = false) MultipartFile verifyImage
+            @RequestPart(value = "verifyImage", required = false) MultipartFile verifyImage
     ) throws Exception {
 
         Optional<StoreEntity> existingOpt = storeService.findByBrno(brno.trim());
@@ -118,6 +119,7 @@ public class StoreController {
                     existing.setBzmnReg(1);
                     existing.setRprsvNm(owner);
                     existing.setBplcNm(storeName);
+                    existing.setBplcTelno(storeTel);
                     existing.setBgngTm(openTime.replace(":", ""));
                     existing.setDdlnTm(closeTime.replace(":", ""));
                     storeService.save(existing);
@@ -166,6 +168,7 @@ public class StoreController {
                 .roadNmAddr(roadAddress)
                 .daddr(detailAddress)
                 .bplcNm(storeName)
+                .bplcTelno(storeTel)
                 .bgngTm(openTime.replace(":", ""))
                 .ddlnTm(closeTime.replace(":", ""))
                 .storeCatNo(category)
