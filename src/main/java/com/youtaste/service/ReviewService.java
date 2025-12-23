@@ -26,7 +26,6 @@ public interface ReviewService {
                 .evlPhoto2(entity.getEvlPhoto2())
                 .evlPhoto3(entity.getEvlPhoto3())
                 .evlYmd(entity.getEvlYmd())
-//                .likeSum(entity.getLikeSum())
                 .nickname("알 수 없음") // 기본값
                 .build();
     }
@@ -43,10 +42,7 @@ public interface ReviewService {
                 .evlPhoto2(dto.getEvlPhoto2())
                 .evlPhoto3(dto.getEvlPhoto3())
                 .evlYmd(dto.getEvlYmd())
-//                .likeSum(dto.getLikeSum())
                 .build();
     }
-    
-    int updateLikeCount(int evlSn, boolean isPlus);
 
 }

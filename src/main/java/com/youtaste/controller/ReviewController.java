@@ -100,7 +100,6 @@ public class ReviewController {
             @PathVariable("evlSn") int evlSn, 
             @RequestParam("isPlus") boolean isPlus) {
         
-        int updatedCount = reviewService.updateLikeCount(evlSn, isPlus);
-        return ResponseEntity.ok(updatedCount);
+        return null;
     }
 }

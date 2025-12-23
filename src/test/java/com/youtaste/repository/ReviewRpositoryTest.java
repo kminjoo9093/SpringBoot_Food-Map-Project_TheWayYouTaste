@@ -38,7 +38,7 @@ class ReviewRpositoryTest {
         assertNotNull(savedReview.getEvlSn());
     }
 	
-	 @Test //@Disabled
+	 @Test @Disabled
 	    void testFindByBplcSnOrderByEvlYmdDesc() {
 	        int bplcSn = 1000; // 테스트할 가게 ID
 

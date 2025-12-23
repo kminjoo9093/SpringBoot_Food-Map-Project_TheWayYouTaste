@@ -77,27 +77,4 @@ public class ReviewServiceImp implements ReviewService {
                 })
                 .collect(Collectors.toList());
     }
-
-	@Override
-	public int updateLikeCount(int evlSn, boolean isPlus) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-    
-//    @Override
-//    @Transactional
-//    public int updateLikeCount(int evlSn, boolean isPlus) {
-//        ReviewEntity review = reviewRepository.findById(evlSn)
-//                .orElseThrow(() -> new RuntimeException("리뷰를 찾을 수 없습니다."));
-//
-//        if (isPlus) {
-//            review.setLikeSum(review.getLikeSum() + 1);
-//        } else {
-//            if (review.getLikeSum() > 0) {
-//                review.setLikeSum(review.getLikeSum() - 1);
-//            }
-//        }
-//
-//        return review.getLikeSum();
-//    }
 }
