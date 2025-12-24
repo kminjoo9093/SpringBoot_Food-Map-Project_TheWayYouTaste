@@ -30,6 +30,7 @@ public class SearchStoreDTO {
     private String stdgCtpvCd; // 시도 코드
     private String sggCd; // 시군구코드
     private String storeCatName; //매장 카테고리
+    private Long reviewCount; // 가져올 리뷰
     
     public static SearchStoreDTO fromEntity(StoreEntity entity) {
     	

@@ -41,6 +41,8 @@ public interface SearchRepository extends JpaRepository<StoreEntity, Integer> {
 	@Query("SELECT s FROM StoreEntity s JOIN FETCH s.storeCat scat")
 	List<StoreEntity> selectAllStoreList();
 
-	
+	@Query("SELECT r.bplcSn, COUNT(r) FROM ReviewEntity r WHERE r.bplcSn IN :snList GROUP BY r.bplcSn")
+    List<Object[]> countReviewsBySnList(@Param("snList") List<Integer> snList);
 }
+
 

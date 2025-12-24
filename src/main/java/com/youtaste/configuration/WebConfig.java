@@ -30,6 +30,9 @@ public class WebConfig implements WebMvcConfigurer{
         // 인증 이미지
         registry.addResourceHandler("/uploads/cert/**")
                 .addResourceLocations("file:///D:/upload/cert/");
+        
+        registry.addResourceHandler("/uploads/review/**")
+        		.addResourceLocations("file:///D:/upload/review/");
     }
     
     

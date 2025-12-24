@@ -120,6 +120,7 @@ public class RestAdminController {
                         .bplcNm(history.getBplcNm())
                         .roadNmAddr(history.getRoadNmAddr())
                         .rprsvNm(history.getRprsvNm())
+                        .bplcTelno(history.getBplcTelno())
                         .stdgCd(history.getStdgCd())
                         .stdgCtpvCd(history.getStdgCtpvCd())
                         .sggCd(history.getSggCd())
