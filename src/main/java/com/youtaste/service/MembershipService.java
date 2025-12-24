@@ -15,4 +15,7 @@ public interface MembershipService {
     MembershipEntity login(String userEmlAddr, String password);
 	List<MembershipEntity> findAll();
 	void remove(int userSn);
+	
+	// 추가된 메소드
+	void modify(MembershipEntity member);
 }

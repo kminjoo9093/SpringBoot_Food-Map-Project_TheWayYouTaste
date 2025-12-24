@@ -35,17 +35,28 @@ public class SearchServiceImpl implements SearchService{
 	private final SearchRepository searchRepository;
 	private final StoreDetailRepository storeDetailRepository;
 	private final StoreRepository storeRepository;
-	
+		
 	private List<SearchStoreDTO> dtoList(List<StoreEntity> entities) {
+	    if (entities == null || entities.isEmpty()) return new ArrayList<>();
+
+	    // 1. Sn 리스트 추출
+	    List<Integer> snList = entities.stream().map(StoreEntity::getBplcSn).toList();
+
+	    // 2. 리뷰 개수 조회 및 Map 변환 (가게번호 -> 리뷰수)
+	    Map<Integer, Long> reviewMap = new HashMap<>();
+	    List<Object[]> counts = searchRepository.countReviewsBySnList(snList);
+	    for (Object[] row : counts) {
+	        reviewMap.put((Integer) row[0], (Long) row[1]);
+	    }
+
+	    // 3. DTO 변환 시 리뷰 개수 주입
 	    List<SearchStoreDTO> list = new ArrayList<>();
 	    for (StoreEntity entity : entities) {
-	        // Entity → DTO 변환
 	        SearchStoreDTO dto = SearchStoreDTO.fromEntity(entity);
-	        // 좌표 없는 데이터는 스킵
-	        if (dto == null) {
-	            continue;
+	        if (dto != null) {
+	            dto.setReviewCount(reviewMap.getOrDefault(entity.getBplcSn(), 0L));
+	            list.add(dto);
 	        }
-	        list.add(dto);
 	    }
 	    return list;
 	}

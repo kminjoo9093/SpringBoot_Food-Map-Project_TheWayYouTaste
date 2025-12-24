@@ -44,7 +44,6 @@ public class WebConfig implements WebMvcConfigurer{
         // 리뷰 이미지
         registry.addResourceHandler("/uploads/review/**")
         		.addResourceLocations(filesystemPathReview);
+
     }
-    
-    
 }

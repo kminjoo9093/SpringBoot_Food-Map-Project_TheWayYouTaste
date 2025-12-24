@@ -121,6 +121,7 @@ public class RestAdminController {
                         .bplcTelno(history.getBplcTelno())
                         .roadNmAddr(history.getRoadNmAddr())
                         .rprsvNm(history.getRprsvNm())
+                        .bplcTelno(history.getBplcTelno())
                         .stdgCd(history.getStdgCd())
                         .stdgCtpvCd(history.getStdgCtpvCd())
                         .sggCd(history.getSggCd())
@@ -246,7 +247,6 @@ public class RestAdminController {
                 .orElse(ResponseEntity.notFound().build());
     }
     
-   
 }
 
 
