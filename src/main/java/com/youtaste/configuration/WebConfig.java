@@ -1,5 +1,6 @@
 package com.youtaste.configuration;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
@@ -7,6 +8,15 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer{
+	
+	@Value("${filesystem.path.store}")
+    private String filesystemPathStore;
+	
+	@Value("${filesystem.path.cert}")
+    private String filesystemPathCert;
+	
+	@Value("${filesystem.path.review}")
+    private String filesystemPathReview;
 
 	@Override
 	public void addCorsMappings(CorsRegistry registry) {
@@ -25,15 +35,15 @@ public class WebConfig implements WebMvcConfigurer{
 
         // 가게 이미지
         registry.addResourceHandler("/uploads/store/**")
-                .addResourceLocations("file:///D:/upload/store/");
+                .addResourceLocations(filesystemPathStore);
 
         // 인증 이미지
         registry.addResourceHandler("/uploads/cert/**")
-                .addResourceLocations("file:///D:/upload/cert/");
+                .addResourceLocations(filesystemPathCert);
         
+        // 리뷰 이미지
         registry.addResourceHandler("/uploads/review/**")
-        		.addResourceLocations("file:///D:/upload/review/");
+        		.addResourceLocations(filesystemPathReview);
+
     }
-    
-    
 }
