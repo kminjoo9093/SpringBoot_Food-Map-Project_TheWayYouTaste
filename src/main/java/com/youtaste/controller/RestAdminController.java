@@ -118,6 +118,7 @@ public class RestAdminController {
                         .userSn(history.getUserSn())
                         .brno(history.getBrno())
                         .bplcNm(history.getBplcNm())
+                        .bplcTelno(history.getBplcTelno())
                         .roadNmAddr(history.getRoadNmAddr())
                         .rprsvNm(history.getRprsvNm())
                         .stdgCd(history.getStdgCd())

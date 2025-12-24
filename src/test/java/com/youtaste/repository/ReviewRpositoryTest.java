@@ -57,5 +57,6 @@ class ReviewRpositoryTest {
 	        // 조회 결과 출력 (콘솔)
 	        reviews.forEach(System.out::println);
 	    }
+	 
 
 }
