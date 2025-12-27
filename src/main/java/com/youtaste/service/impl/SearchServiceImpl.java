@@ -10,9 +10,6 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 import com.youtaste.domain.dto.RegionListDTO;
-import com.youtaste.domain.dto.RegionListDTO.DongSummary;
-import com.youtaste.domain.dto.RegionListDTO.SggSummary;
-import com.youtaste.domain.dto.RegionListDTO.SidoSummary;
 import com.youtaste.domain.dto.SearchStoreDTO;
 import com.youtaste.domain.dto.StoreDetailDTO;
 import com.youtaste.domain.entity.StoreCategoryEntity;
@@ -82,24 +79,7 @@ public class SearchServiceImpl implements SearchService{
 	//읍면동 리스트(시군구 기반)
 	@Override
 	public List<RegionListDTO.DongSummary> selectDongList(String sggCd) {
-		
 		return regionListRepository.selectDongList(sggCd);
-		
-		//List<RegionListDTO.DongSummary> tempDongList = regionListRepository.selectDongList(sggCd);
-		
-//		List<Map<String, String>> dongList = new ArrayList<>();
-//		for(RegionListDTO.DongSummary dong : tempDongList) {
-//			Map<String, String> map = new HashMap<>();
-//			map.put("dongCd", dong.getDgCd());
-//			map.put("dongNm", dong.getDgNm());
-//			dongList.add(map);
-//		}
-		
-//		Map<String, Object> dongListObj = new HashMap<>();
-//		dongListObj.put("sggCd", sggCd);
-//		dongListObj.put("dongList", dongList);
-//
-//		return dongListObj;
 	}
 
 	//사용자 위치 기반 맛집 목록(시군구 기반)

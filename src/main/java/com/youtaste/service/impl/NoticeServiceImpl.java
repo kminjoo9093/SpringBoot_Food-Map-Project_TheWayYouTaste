@@ -35,8 +35,5 @@ public class NoticeServiceImpl implements NoticeService {
 	@Override
 	public void delete(Integer notiSn) {
 		noticeRepository.deleteById(notiSn);
-		
 	}
-
-
 }

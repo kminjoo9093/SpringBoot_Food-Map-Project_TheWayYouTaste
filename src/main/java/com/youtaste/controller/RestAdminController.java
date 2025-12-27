@@ -75,8 +75,8 @@ public class RestAdminController {
                     if ("Y".equals(updateData.getPrcsYn())) {
                         NoticeEntity notice = NoticeEntity.builder()
                                 .userSn(report.getUserSn())
-                                .notiTtl(updateData.getNotiTtl()) // React에서 입력한 제목
-                                .notiCn(updateData.getNotiCn())   // React에서 입력한 내용
+                                .notiTtl(updateData.getNotiTtl()) 
+                                .notiCn(updateData.getNotiCn())   
                                 .prcsRegYmd(LocalDateTime.now())
                                 .prcsYn("Y")
                                 .dclrCatNo(report.getDclrCatNo())
@@ -130,7 +130,7 @@ public class RestAdminController {
                         .userReg(history.getUserReg())
                         .bzmnReg(history.getBzmnReg())
                         .ddlnTm(history.getDdlnTm())
-                        .lat(updateData.getLat())   // 추가
+                        .lat(updateData.getLat())   
                         .lot(updateData.getLot())
                         .storeCatNo(history.getStoreCatNo())
                         .bplcPhoto(history.getBplcPhoto())
@@ -152,21 +152,17 @@ public class RestAdminController {
 
                     noticeService.save(notice);
                     
-                 // 메뉴 저장 
-                    // History에 저장된 "["메뉴1","메뉴2"]" 형태의 문자열을 List로 변환
                     try {
                     List<String> menuNames = objectMapper.readValue(history.getMenuNm1(), new TypeReference<List<String>>(){});
                     List<String> menuPrices = objectMapper.readValue(history.getMenuPrc1(), new TypeReference<List<String>>(){});
 
-                    // 메뉴 개수만큼 반복하며 개별 저장
                     for (int i = 0; i < menuNames.size(); i++) {
                         MenuEntity menu = MenuEntity.builder()
-                            .bplcSn(savedStore.getBplcSn()) // 가게 일련번호
-                            .menuNm(menuNames.get(i))     // 리스트에서 하나씩 꺼냄
-                            .menuPrc(Integer.parseInt(menuPrices.get(i))) // 문자열 가격을 숫자로 변환
+                            .bplcSn(savedStore.getBplcSn()) 
+                            .menuNm(menuNames.get(i))     
+                            .menuPrc(Integer.parseInt(menuPrices.get(i))) 
                             .build();
                         
-                        // menuService가 있다면 사용, 없다면 레포지토리를 통해 저장
                         menuService.save(menu); 
                     }
                 }catch(JsonProcessingException e) {

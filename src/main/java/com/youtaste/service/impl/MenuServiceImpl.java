@@ -21,8 +21,4 @@ public class MenuServiceImpl implements MenuService {
 		// TODO Auto-generated method stub
 		return menuRepository.save(menu);
 	}
-
-	
-	
-
 }

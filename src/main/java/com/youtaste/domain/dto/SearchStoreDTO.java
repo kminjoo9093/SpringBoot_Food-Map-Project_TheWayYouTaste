@@ -2,12 +2,9 @@ package com.youtaste.domain.dto;
 
 import java.math.BigDecimal;
 
-import com.youtaste.domain.entity.StoreCategoryEntity;
 import com.youtaste.domain.entity.StoreEntity;
 
-import jakarta.persistence.Column;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;

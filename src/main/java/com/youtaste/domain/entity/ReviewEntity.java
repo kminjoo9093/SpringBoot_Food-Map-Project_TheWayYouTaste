@@ -29,8 +29,8 @@ public class ReviewEntity {
 	@Id
 	
 	@SequenceGenerator(
-	        name = "register_seq_review",       // JPA에서 사용할 이름
-	        sequenceName = "Review_SEQ",         // 오라클에 존재하는 시퀀스
+	        name = "register_seq_review",      
+	        sequenceName = "Review_SEQ",         
 	        allocationSize = 1
 	)
 	

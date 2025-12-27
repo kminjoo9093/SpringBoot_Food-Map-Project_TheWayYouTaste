@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
-@Transactional // 테스트 후 롤백
+@Transactional 
 public class ReviewLikeRepositoryTest {
 
     @Autowired

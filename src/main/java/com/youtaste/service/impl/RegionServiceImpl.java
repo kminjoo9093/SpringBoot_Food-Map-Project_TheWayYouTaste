@@ -1,16 +1,12 @@
 package com.youtaste.service.impl;
 
-import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.youtaste.domain.entity.HistoryEntity;
-import com.youtaste.domain.entity.MemberNoticeEntity;
 import com.youtaste.domain.entity.RegionEntity;
-import com.youtaste.repository.MemberNoticeRepository;
 import com.youtaste.repository.RegionRepository;
-import com.youtaste.service.MemberNoticeService;
 import com.youtaste.service.RegionService;
 
 import lombok.RequiredArgsConstructor;

@@ -44,7 +44,6 @@ public class ReviewServiceImp implements ReviewService {
                             .setScale(1, RoundingMode.HALF_UP);
                     store.setAvg(finalAvg);
                 } catch (Exception e) {
-                    // 로그를 찍어 점수 변환 에러인지 확인
                     System.out.println("평균점수 변환 에러: " + e.getMessage());
                 }
             });
@@ -69,7 +68,6 @@ public class ReviewServiceImp implements ReviewService {
                 .map(entity -> {
                     ReviewDTO dto = entityToDto(entity);
                     
-                    // MembershipRepository를 통해 닉네임 조회
                     Optional<String> nicknameOpt = membershipRepository.findNicknameByUserSn(entity.getUserSn());
                     dto.setNickname(nicknameOpt.orElse("알 수 없음"));
                     

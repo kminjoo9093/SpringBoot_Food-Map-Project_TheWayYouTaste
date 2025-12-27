@@ -97,12 +97,6 @@ public class SearchServiceTests {
 		
 		log.info("매장 번호 --> {}" , storeInfo.getBplcSn());
 		log.info("메뉴 --> {}", storeInfo.getMenuObj());
-		
-//		searchService.findStoreInfo(storeId)
-//		 .ifPresent(store -> {
-//		        log.info("매장명: " + store.getBplcNm());
-//		        log.info("메뉴: " + store.getMenuMap());
-//		 });
 	}
 
 }

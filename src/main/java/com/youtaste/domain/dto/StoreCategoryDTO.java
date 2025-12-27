@@ -19,7 +19,6 @@ public class StoreCategoryDTO {
         return StoreCategoryDTO.builder()
                 .catno(entity.getStoreCatNo()) //카테고리 넘버
                 .catName(entity.getStoreCatName()) //카테고리
-
                 .build();
     }
     

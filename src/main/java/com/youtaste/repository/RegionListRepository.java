@@ -11,7 +11,6 @@ import com.youtaste.domain.entity.RegionEntity;
 
 public interface RegionListRepository extends JpaRepository<RegionEntity, String>{
 	
-	// DISTINCT로 두 컬럼을 선택하고 DTO로 매핑
 	//시도 리스트
     @Query("SELECT DISTINCT r.stdgCtpvCd as sidoCd, r.ctpvNm as sidoNm FROM RegionEntity r ORDER BY r.ctpvNm ASC")
     List<RegionListDTO.SidoSummary> selectSidoList();

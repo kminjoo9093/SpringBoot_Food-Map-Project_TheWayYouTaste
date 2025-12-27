@@ -6,11 +6,8 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 import com.youtaste.domain.entity.HistoryEntity;
-import com.youtaste.domain.entity.ReportEntity;
 import com.youtaste.repository.HistoryRepository;
-import com.youtaste.repository.ReportRepository;
 import com.youtaste.service.HistoryService;
-import com.youtaste.service.ReportService;
 
 import lombok.RequiredArgsConstructor;
 

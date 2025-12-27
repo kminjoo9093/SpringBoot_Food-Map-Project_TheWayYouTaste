@@ -2,19 +2,12 @@ package com.youtaste.service;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
 
-import org.springframework.data.repository.query.Param;
 
 import com.youtaste.domain.dto.RegionListDTO;
-import com.youtaste.domain.dto.RegionListDTO.SggSummary;
 import com.youtaste.domain.dto.SearchStoreDTO;
 import com.youtaste.domain.dto.StoreDetailDTO;
-import com.youtaste.domain.entity.NoticeEntity;
-import com.youtaste.domain.entity.RegionEntity;
 import com.youtaste.domain.entity.StoreCategoryEntity;
-import com.youtaste.domain.entity.StoreEntity;
 
 public interface SearchService {
 	
@@ -25,11 +18,9 @@ public interface SearchService {
 	public List<RegionListDTO.SidoSummary> selectSidoList();
 	
 	//시군구 리스트(시도 기반)
-	//public List<RegionListDTO.SggSummary> selectSggList();
 	public List<RegionListDTO.SggSummary> selectSggList(String sidoCd);
 	
 	//동 리스트(시군구 기반)
-	//public Map<String, Object> selectDongList(String sggCd);
 	public List<RegionListDTO.DongSummary> selectDongList(String sggCd);
 	
 	//맛집 리스트(시군구&사용자 위치 기반)
@@ -53,7 +44,6 @@ public interface SearchService {
 	
 	//맛집 상세정보
 	public StoreDetailDTO findStoreInfo(Integer storeId);
-	//public Optional<StoreEntity> findStoreInfo(Integer storeId);
 
 	public List<SearchStoreDTO> selectStoreListByKeyword(String name);
 	

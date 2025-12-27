@@ -15,8 +15,8 @@ import lombok.*;
 @Builder
 @ToString
 @SequenceGenerator(
-        name = "notice_seq_generator",       // JPA에서 사용할 이름
-        sequenceName = "Notice_SEQ",         // 오라클에 존재하는 시퀀스
+        name = "notice_seq_generator",      
+        sequenceName = "Notice_SEQ",         
         allocationSize = 1
 )
 public class NoticeEntity {

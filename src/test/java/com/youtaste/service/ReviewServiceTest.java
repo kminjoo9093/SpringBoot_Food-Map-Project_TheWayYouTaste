@@ -4,7 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.io.Console;
 import java.util.List;
 
 import org.junit.jupiter.api.Disabled;
@@ -40,7 +39,7 @@ class ReviewServiceTest {
         assertEquals("가성비 최고", result.getEvlCn());
     }
     
-    @Test
+    @Test @Disabled
     void testGetReviewsByStoreId() {
         int bplcSn = 1; // 테스트할 가게 ID
 

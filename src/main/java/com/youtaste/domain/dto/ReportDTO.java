@@ -19,7 +19,7 @@ public class ReportDTO {
     private String content;    // 신고 내용
     private int catNo;     // 신고 카테고리 번호
 
-    // 👇 나중에 JOIN 데이터 들어오면 채울 값
+    // 나중에 JOIN 데이터 들어오면 채울 값
     private String userName;      // 신고자 이름
     private String userEmail;     // 신고자 이메일
     private String storeAddress;  // 가게 주소
@@ -33,7 +33,6 @@ public class ReportDTO {
                 .content(entity.getDclrCn())
                 .catNo(entity.getDclrCatNo())
 
-                // JOIN 미구현 → PLACEHOLDER
                 .userName("신고자명(미구현)")
                 .userEmail("email@temp.com")
                 .storeAddress("가게주소(미구현)")

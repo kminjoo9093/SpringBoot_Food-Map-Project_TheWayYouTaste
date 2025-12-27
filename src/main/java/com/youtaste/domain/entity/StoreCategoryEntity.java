@@ -13,7 +13,7 @@ import lombok.*;
 @ToString
 @SequenceGenerator(
         name = "storecategory_seq_generator",
-        sequenceName = "STORECATEGORY_SEQ", // 오라클 시퀀스명
+        sequenceName = "STORECATEGORY_SEQ", 
         allocationSize = 1
 )
 

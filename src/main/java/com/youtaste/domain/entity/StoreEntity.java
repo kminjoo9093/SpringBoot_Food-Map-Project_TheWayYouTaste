@@ -19,7 +19,7 @@ import lombok.*;
 @ToString
 @SequenceGenerator(
         name = "store_seq_generator",
-        sequenceName = "STORE_SEQ", // 오라클 시퀀스명
+        sequenceName = "STORE_SEQ", 
         allocationSize = 1
 )
 public class StoreEntity {

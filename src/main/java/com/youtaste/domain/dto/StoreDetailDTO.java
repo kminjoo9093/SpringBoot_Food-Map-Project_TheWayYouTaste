@@ -20,9 +20,9 @@ import lombok.experimental.SuperBuilder;
 @EqualsAndHashCode(callSuper = true)
 public class StoreDetailDTO extends SearchStoreDTO {
 
-    private String tel; // 전화번호 bplcTelno
-    private List<String> amenity; // 편의사항 amtySrvc
-    private Map<String, Integer> menuObj;//메뉴
+    private String tel; 
+    private List<String> amenity; 
+    private Map<String, Integer> menuObj;
     
     public static StoreDetailDTO fromEntity(StoreEntity entity) {
         //위도/경도 체크
@@ -34,7 +34,7 @@ public class StoreDetailDTO extends SearchStoreDTO {
         String openTm = formatTime(entity.getBgngTm());
         String closeTm = formatTime(entity.getDdlnTm());
         
-        // 1. 지저분한 amenity 문자열 정리
+        // amenity 문자열 정리
         String rawAmenity = entity.getAmtySrvc(); // "["pet", "takeout"]"
         List<String> amenityList = new ArrayList<>();
 

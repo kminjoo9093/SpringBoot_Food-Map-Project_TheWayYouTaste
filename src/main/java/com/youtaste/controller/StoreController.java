@@ -98,13 +98,11 @@ public class StoreController {
                             .body(Map.of("message", "이미 사용자 등록된 사업자번호입니다."));
                 }
                 if (existing.getBzmnReg() == 1 && existing.getUserReg() == 0) {
-                    // BUSINESS만 등록되어 있으면 USER 등록 가능
                     existing.setUserReg(1);
                     storeService.save(existing);
                     return ResponseEntity.ok(Map.of("message", "이미 등록된 사업자번호에 USER 등록 완료."));
                 }
             }
-            // DB에 존재하지 않으면 새 USER 등록
             userReg = 1;
             bzmnReg = 0;
         } else if ("BUSINESS".equals(registerType)) {
@@ -175,11 +173,11 @@ public class StoreController {
                 .userReg(userReg)
                 .bzmnReg(bzmnReg)
                 .prcsRegYmd(LocalDate.now())
-                .stdgCd(bcode)                   // 4817010900 (프론트에서 온 전체 코드)
-                .stdgCtpvCd(addr.getSidoCode())  // 48
-                .sttyEmdNm(addr.getDong())       // "대안동" 또는 "합성동"
-                .ctpvNm(addr.getCity())          // "경남" (AddressNormalizer에서 잘라준 값)
-                .sggCd(addr.getSggCd())          // 48170 (AddressNormalizer에서 만든 5자리 코드)
+                .stdgCd(bcode)                   
+                .stdgCtpvCd(addr.getSidoCode())  
+                .sttyEmdNm(addr.getDong())       
+                .ctpvNm(addr.getCity())          
+                .sggCd(addr.getSggCd())         
                 .sggNm(addr.getDistrict())
                 .amtySrvc(convenience)
                 .bplcPhoto(storeImgDbPath)

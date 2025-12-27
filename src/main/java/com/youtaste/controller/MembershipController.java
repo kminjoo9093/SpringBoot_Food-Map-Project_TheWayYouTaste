@@ -56,7 +56,6 @@ public class MembershipController {
     @PutMapping("/modify/{userSn}")
     public ResponseEntity<?> modify(@PathVariable("userSn") int userSn, @RequestBody MembershipEntity member) {
         try {
-            // 경로에 있는 userSn을 엔티티에 세팅 (보안 및 정확성 확인)
             member.setUserSn(userSn);
             membershipService.modify(member);
             return ResponseEntity.ok("SUCCESS");

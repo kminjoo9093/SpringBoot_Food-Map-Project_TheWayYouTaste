@@ -84,6 +84,8 @@ public class SearchController {
 		return searchService.selectAllStoreList();
 	}
 	
+	
+	
 	//맛집 상세정보
 	@GetMapping("/search/store/detail")
 	public StoreDetailDTO findStoreInfo(@RequestParam("storeId") Integer storeId){
