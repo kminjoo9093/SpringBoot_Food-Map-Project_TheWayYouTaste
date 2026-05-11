@@ -7,9 +7,8 @@
 
 <br>
 
-### Tech Skills
-![JavaScript](https://img.shields.io/badge/JavaScript-000000?style=for-the-badge&logo=javascript)
-![React](https://img.shields.io/badge/React-000000?style=for-the-badge&logo=react)
+### Backend Stack
+
 ![Java](https://img.shields.io/badge/Java-000000?style=for-the-badge&logo=Java)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-000000?style=for-the-badge&logo=springboot)
 ![JPA](https://img.shields.io/badge/JPA-000000?style=for-the-badge&logo=JPA)
